@@ -9,14 +9,38 @@ public_folder: "/images"
 local_backend: true
 
 collections:
-  # 1. ส่วน Docs (Nested Collection: สร้างโฟลเดอร์ซ้อนได้)
-  - name: "docs"
-    label: "Documentation"
-    folder: "content/docs"
+  # 1. Getting Started
+  - name: "getting-started"
+    label: "Docs: Getting Started"
+    folder: "content/docs/getting-started"
     create: true
-    nested:
-      depth: 10 # อนุญาตให้สร้างโฟลเดอร์ซ้อนกันได้ลึก
-      summary: "{{title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # 2. Fundamental
+  - name: "fundamental"
+    label: "Docs: Fundamental"
+    folder: "content/docs/fundamental"
+    create: true
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+  # 1. ส่วน Docs (Nested Collection: สร้างโฟลเดอร์ซ้อนได้)
+  # 1. Style Guide
+  - name: "style-guide"
+    label: "Docs: Style Guide"
+    folder: "content/docs/style-guide"
+    create: true
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # 2. Writing Essentials
+  - name: "writing-essentials"
+    label: "Docs: Writing Essentials"
+    folder: "content/docs/writing-essentials"
+    create: true
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Body", name: "body", widget: "markdown" }
