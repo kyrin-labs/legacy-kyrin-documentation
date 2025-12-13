@@ -59,7 +59,6 @@ export default defineConfig({
       { text: "Home", link: "/" },
       { text: "Docs", link: "/docs/writing-essentials/quick-start" },
       { text: "Blog", link: "/blog/" },
-      { text: "Admin", link: "/admin/index.html", target: "_blank" },
     ],
 
     sidebar: {
