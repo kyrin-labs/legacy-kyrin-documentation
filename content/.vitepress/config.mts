@@ -10,9 +10,18 @@ function getSidebar() {
     .readdirSync(docsPath)
     .filter((file) => fs.statSync(path.join(docsPath, file)).isDirectory());
 
+  // Define sidebar order priority (only show these folders)
+  const orderPriority = ["getting-started", "fundamental"];
+
+  // Filter and sort groups by priority
+  const filteredGroups = groups.filter((g) => orderPriority.includes(g));
+  filteredGroups.sort(
+    (a, b) => orderPriority.indexOf(a) - orderPriority.indexOf(b)
+  );
+
   const sidebar = [];
 
-  for (const group of groups) {
+  for (const group of filteredGroups) {
     const groupPath = path.join(docsPath, group);
     const files = fs
       .readdirSync(groupPath)
@@ -57,7 +66,7 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: "Home", link: "/" },
-      { text: "Docs", link: "/docs/writing-essentials/quick-start" },
+      { text: "Docs", link: "/docs/getting-started/why-kyrin" },
       { text: "Blog", link: "/blog/" },
     ],
 

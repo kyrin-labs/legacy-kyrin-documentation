@@ -2,28 +2,38 @@
 title: Why Kyrin?
 ---
 
-
-
 # Why Kyrin?
 
-## Overview
+Kyrin is a TypeScript framework for Bun. It's designed to help you ship fast without sacrificing type safety or flexibility.
 
-**Kyrin** is a backend framework designed to provide a solid foundational structure for developers who prioritize **rapid project initialization** and **development speed**.
+## The Problem
 
-At its core, Kyrin is built with **Type Safety** as a first-class principle, ensuring reliability, predictability, and confidence throughout the development process.
+Setting up a new backend project shouldn't take hours. You don't want to wire up routers, validators, and configs from scratch every time. But you also don't want a bloated framework that forces you into patterns you don't need.
 
-While Kyrin provides a well-defined project structure to help developers extend and scale their applications with ease, it remains highly **flexible by design**. Developers are free to adopt only the tools they need, customize workflows, and integrate their own solutions without being constrained by the framework.
+## What Kyrin Does
 
-With a set of ready-to-use tools and conventions, **Kyrin enables you to start building your project immediately**, without sacrificing control, flexibility, or long-term maintainability.
+Kyrin gives you a solid foundation with sensible defaults. Everything just works out of the box, but nothing is locked in. Use what you need, ignore what you don't.
 
-## ภาพรวม (Overview)
+```typescript
+import { Kyrin } from "kyrin";
 
-**Kyrin** คือ Backend Framework ที่ถูกออกแบบมาเพื่อช่วยวาง **โครงสร้างพื้นฐานของโปรเจค** สำหรับผู้พัฒนาที่ต้องการความรวดเร็วในการเริ่มต้นและพัฒนาโปรเจค
+const app = new Kyrin();
 
-Kyrin ให้ความสำคัญกับ **Type Safety** เป็นหลัก เพื่อเพิ่มความมั่นใจ ความถูกต้อง และความเสถียรในการพัฒนาในระยะยาว
+app.get("/", (c) => c.json({ hello: "world" }));
 
-แม้ Kyrin จะมีการวางโครงสร้างที่ชัดเจนเพื่อช่วยให้ผู้พัฒนาสามารถต่อยอดและขยายระบบได้ง่าย แต่ตัว Framework ยังคงถูกออกแบบให้มีความ **ยืดหยุ่นสูง**
-ผู้พัฒนาสามารถเลือกใช้งานเฉพาะเครื่องมือที่ต้องการ ปรับแต่งรูปแบบการทำงาน หรือผสานเครื่องมืออื่นได้อย่างอิสระ โดยไม่ถูกจำกัดด้วยกรอบของ Framework
+app.listen(3000);
+```
 
-ด้วยเครื่องมือและแนวทางที่พร้อมใช้งาน **Kyrin ช่วยให้คุณสามารถเริ่มต้นโปรเจคได้ทันที**
-โดยไม่สูญเสียการควบคุม ความยืดหยุ่น หรือความสามารถในการดูแลระบบในระยะยาว
+That's it. No boilerplate, no ceremony.
+
+## Type Safety Without the Hassle
+
+Types flow through your entire app automatically. Request params, body, response — all typed. No more `as any` or runtime surprises.
+
+## Built for Bun
+
+Kyrin is optimized for Bun from day one. Fast startup, fast requests, fast everything.
+
+## What's Next?
+
+Head over to [Core Concepts](/docs/fundamental/core-concepts) to see how it all works.
