@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main # หรือ master เช็คชื่อ branch หลักใน github ดีๆ
+
+media_folder: "content/public/images"
+public_folder: "/images"
+
+# ตั้งค่าให้เขียนไฟล์ลงเครื่องได้ตอน dev (optional)
+local_backend: true
+
+collections:
+  # 1. ส่วน Docs (Nested Collection: สร้างโฟลเดอร์ซ้อนได้)
+  - name: "docs"
+    label: "Documentation"
+    folder: "content/docs"
+    create: true
+    nested:
+      depth: 10 # อนุญาตให้สร้างโฟลเดอร์ซ้อนกันได้ลึก
+      summary: "{{title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # 2. ส่วน Blog
+  - name: "blog"
+    label: "Blog"
+    folder: "content/blog"
+    create: true
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
