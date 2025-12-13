@@ -40,6 +40,7 @@ function getSidebar() {
 
       sidebar.push({
         text: groupTitle,
+        collapsed: false,
         items: items,
       });
     }
@@ -49,7 +50,7 @@ function getSidebar() {
 }
 
 export default defineConfig({
-  title: "Kyrin",
+  title: "Kyrin Framework",
   description: "A High-Performance Framework for Bun",
   cleanUrls: true,
   themeConfig: {
@@ -74,7 +75,7 @@ export default defineConfig({
     socialLinks: [
       {
         icon: "github",
-        link: "https://github.com/your-org/kyrin-documentation",
+        link: "https://github.com/kyrinjs/Kyrin",
       },
     ],
 

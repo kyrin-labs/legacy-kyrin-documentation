@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+/**
+ * Custom Blue/Navy Theme for Kyrin
+ * Overriding VitePress default CSS variables
+ */
+
+:root {
+  /* Brand Colors - Blue/Navy Spectrum */
+  --vp-c-brand-1: #3b82f6; /* Bright Royal Blue */
+  --vp-c-brand-2: #2563eb; /* Deep Blue */
+  --vp-c-brand-3: #1d4ed8; /* Darker Blue */
+  --vp-c-brand-soft: rgba(
+    59,
+    130,
+    246,
+    0.14
+  ); /* Soft blue background for highlights */
+
+  /* Fonts */
+  --vp-font-family-base: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
+  --vp-font-family-mono: "Fira Code", source-code-pro, Menlo, Monaco, Consolas,
+    "Courier New", monospace;
+
+  /* Text Colors */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #3b82f6 30%,
+    #60a5fa
+  );
+
+  /* Button Colors */
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-bg: var(--vp-c-brand-3);
+
+  /* Layout */
+  --vp-sidebar-width: 272px; /* Slightly wider sidebar */
+}
+
+.dark {
+  /* Dark Mode specific overrides for a "Navy" feel */
+  --vp-c-bg: #0f172a; /* Slate 900 - Deep Navy/Gray */
+  --vp-c-bg-alt: #1e293b; /* Slate 800 */
+  --vp-c-bg-soft: #334155; /* Slate 700 */
+
+  --vp-c-brand-1: #60a5fa; /* Lighter blue for dark mode contrast */
+  --vp-c-brand-2: #3b82f6;
+  --vp-c-brand-3: #2563eb;
+
+  /* Sidebar and Nav backgrounds to match the deep navy theme */
+  --vp-nav-bg-color: rgba(15, 23, 42, 0.8);
+  --vp-sidebar-bg-color: var(--vp-c-bg); /* Match main BG */
+}
+
+/* Enhancing the Hero Button */
+.VPButton.brand {
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+  transition: all 0.2s ease-in-out;
+}
+
+.VPButton.brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.23);
+}
+
+/* Customizing the Feature Cards to fit the theme */
+.VPFeature {
+  border: 1px solid var(--vp-c-bg-soft);
+  background-color: var(--vp-c-bg-alt);
+  border-radius: 12px;
+  transition: border-color 0.25s, transform 0.2s ease;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   Docs Content Aesthetics
+   ========================================= */
+
+/* Headings */
+.vp-doc h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: -webkit-linear-gradient(
+    120deg,
+    var(--vp-c-brand-1),
+    var(--vp-c-brand-2)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+}
+
+.vp-doc h2 {
+  font-weight: 600;
+  border-bottom: 1px solid var(--vp-c-bg-soft);
+  padding-bottom: 0.3rem;
+}
+
+/* Paragraphs */
+.vp-doc p {
+  line-height: 1.75; /* Better readability */
+  font-weight: 400;
+  color: var(--vp-c-text-1);
+}
+
+/* Links */
+.vp-doc a {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--vp-c-brand-soft);
+  transition: text-decoration-color 0.2s;
+}
+
+.vp-doc a:hover {
+  text-decoration-color: var(--vp-c-brand-1);
+}
+
+/* Tables */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  padding: 12px 16px;
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-alt);
+  font-weight: 600;
+  text-align: left;
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid var(--vp-c-bg-soft);
+}
+
+/* Inline Code */
+.vp-doc :not(pre, h1, h2, h3, h4, h5, h6) > code {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* Sidebar Active Link Styling */
+.VPSidebarItem.is-active > .item > .link {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
+}

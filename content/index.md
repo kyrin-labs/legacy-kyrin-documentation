@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: Kyrin
+  name: Kyrin Framework
   text: The High-Performance Framework
   tagline: Fast, Easy, Bun-powered
   actions:
