@@ -1,168 +1,260 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
 
 /**
- * Custom Blue/Navy Theme for Kyrin
- * Overriding VitePress default CSS variables
+ * Kyrin "Elysia-like" Theme
+ * Glassmorphism, Neon Gradients, Ambient Glows
  */
 
 :root {
-  /* Brand Colors - Blue/Navy Spectrum */
-  --vp-c-brand-1: #3b82f6; /* Bright Royal Blue */
-  --vp-c-brand-2: #2563eb; /* Deep Blue */
-  --vp-c-brand-3: #1d4ed8; /* Darker Blue */
-  --vp-c-brand-soft: rgba(
-    59,
-    130,
-    246,
-    0.14
-  ); /* Soft blue background for highlights */
+  /* =========================================
+     Brand Colors: Vibrant & Neon
+     ========================================= */
+  --vp-c-brand-1: #38bdf8; /* Sky 400 - Neon Cyan/Blue */
+  --vp-c-brand-2: #0ea5e9; /* Sky 500 */
+  --vp-c-brand-3: #0284c7; /* Sky 600 */
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.15);
 
   /* Fonts */
   --vp-font-family-base: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans",
     "Helvetica Neue", sans-serif;
-  --vp-font-family-mono: "Fira Code", source-code-pro, Menlo, Monaco, Consolas,
-    "Courier New", monospace;
 
-  /* Text Colors */
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #3b82f6 30%,
-    #60a5fa
-  );
+  /* =========================================
+     Light Mode Overrides (Clean & Crisp)
+     ========================================= */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f8fafc; /* Slate 50 */
+  --vp-c-bg-soft: #f1f5f9; /* Slate 100 */
 
-  /* Button Colors */
   --vp-button-brand-bg: var(--vp-c-brand-1);
   --vp-button-brand-hover-bg: var(--vp-c-brand-2);
   --vp-button-brand-active-bg: var(--vp-c-brand-3);
 
-  /* Layout */
-  --vp-sidebar-width: 272px; /* Slightly wider sidebar */
-}
-
-.dark {
-  /* Dark Mode specific overrides for a "Navy" feel */
-  --vp-c-bg: #0f172a; /* Slate 900 - Deep Navy/Gray */
-  --vp-c-bg-alt: #1e293b; /* Slate 800 */
-  --vp-c-bg-soft: #334155; /* Slate 700 */
-
-  --vp-c-brand-1: #60a5fa; /* Lighter blue for dark mode contrast */
-  --vp-c-brand-2: #3b82f6;
-  --vp-c-brand-3: #2563eb;
-
-  /* Sidebar and Nav backgrounds to match the deep navy theme */
-  --vp-nav-bg-color: rgba(15, 23, 42, 0.8);
-  --vp-sidebar-bg-color: var(--vp-c-bg); /* Match main BG */
-}
-
-/* Enhancing the Hero Button */
-.VPButton.brand {
-  border-radius: 8px;
-  font-weight: 600;
-  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
-  transition: all 0.2s ease-in-out;
-}
-
-.VPButton.brand:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.23);
-}
-
-/* Customizing the Feature Cards to fit the theme */
-.VPFeature {
-  border: 1px solid var(--vp-c-bg-soft);
-  background-color: var(--vp-c-bg-alt);
-  border-radius: 12px;
-  transition: border-color 0.25s, transform 0.2s ease;
-}
-
-.VPFeature:hover {
-  border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #0284c7 30%,
+    #4f46e5
+  ); /* Darker gradient for light mode readability */
 }
 
 /* =========================================
-   Docs Content Aesthetics
+   Dark Mode (The "Elysia" Vibe)
+   ========================================= */
+.dark {
+  --vp-c-bg: #0b1121; /* Ultra deep navy/almost black */
+  --vp-c-bg-alt: #161e32; /* Slightly lighter for cards */
+  --vp-c-bg-soft: #1e293b; /* Borders/Separators */
+
+  --vp-c-brand-1: #38bdf8; /* Cyan Glow */
+  --vp-c-brand-2: #818cf8; /* Indigo Glow */
+  --vp-c-brand-3: #c084fc; /* Purple Glow (Subtle gradient shift) */
+
+  /* Glassmorphism Bases */
+  --vp-nav-bg-color: rgba(11, 17, 33, 0.65);
+  --vp-sidebar-bg-color: rgba(11, 17, 33, 0.65);
+  --vp-backdrop-bg-color: rgba(11, 17, 33, 0.65);
+
+  /* Reset hero name for dark mode neon */
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #38bdf8 30%,
+    #818cf8
+  );
+}
+
+/* =========================================
+   Global Ambient Glow (The "Aurora")
+   ========================================= */
+body {
+  /* Light mode: Very subtle blue tint */
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    rgba(56, 189, 248, 0.05) 0%,
+    transparent 60%
+  );
+  background-attachment: fixed;
+}
+
+.dark body {
+  /* Dark mode: Multi-colored aurora */
+  background-image: radial-gradient(
+      circle at 15% 50%,
+      rgba(56, 189, 248, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(129, 140, 248, 0.08) 0%,
+      transparent 50%
+    );
+}
+
+/* =========================================
+   Glassmorphism Components
    ========================================= */
 
-/* Headings */
-.vp-doc h1 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  background: -webkit-linear-gradient(
-    120deg,
-    var(--vp-c-brand-1),
-    var(--vp-c-brand-2)
-  );
+/* Navbar & Sidebar Blur */
+.VPNav,
+.VPSidebar {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Remove solid backgrounds to allow blur to show through */
+.VPNavBar {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--vp-c-bg-soft);
+}
+
+.VPLocalSearchBox {
+  backdrop-filter: blur(5px);
+}
+
+/* =========================================
+   Hero Section & Buttons
+   ========================================= */
+
+/* Gradient Text for "Kyrin" */
+.VPHero .name {
+  background: var(--vp-home-hero-name-background);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 30px rgba(56, 189, 248, 0.3));
+}
+
+/* Glowing Primary Button */
+.VPButton.brand {
+  background-image: linear-gradient(to right, #0ea5e9, #3b82f6);
+  border: none;
+  border-radius: 99px; /* Pill shape */
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+  transition: all 0.3s ease;
+}
+
+.VPButton.brand:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.7);
+}
+
+/* Glassy Secondary/GitHub Button with Icon */
+.VPButton.alt {
+  border-radius: 99px;
+  background-color: transparent !important;
+  border: 1px solid var(--vp-c-brand-soft);
+  color: var(--vp-c-text-1) !important;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Space between icon and text */
+}
+
+/* GitHub Icon via CSS Mask */
+.VPButton.alt::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor; /* Matches text color */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z'/%3E%3C/svg%3E")
+    no-repeat center;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z'/%3E%3C/svg%3E")
+    no-repeat center;
+}
+
+.VPButton.alt:hover {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.1) !important;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* =========================================
+   Cards Overrides (Feature & specialized cards)
+   ========================================= */
+.VPFeature {
+  background-color: rgba(255, 255, 255, 0.5); /* Light mode glass */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.dark .VPFeature {
+  background-color: rgba(30, 41, 59, 0.3) !important; /* Dark mode glass */
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1) !important;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   Search Styles
+   ========================================= */
+.VPLocalSearchBox .search-bar {
+  background-color: var(--vp-c-bg-alt) !important;
+  border: 1px solid var(--vp-c-brand-soft);
+}
+
+.dark .DocSearch-Modal {
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-brand-soft);
+}
+
+.DocSearch-Hit a {
+  box-shadow: none !important;
+}
+
+.DocSearch-Hit[aria-selected="true"] a {
+  background-color: var(--vp-c-brand-1) !important;
+  color: #fff !important;
+}
+
+/* =========================================
+   Content & Docs Styling
+   ========================================= */
+
+.vp-doc h1 {
+  font-weight: 800;
+  background: var(--vp-home-hero-name-background);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .vp-doc h2 {
   font-weight: 600;
-  border-bottom: 1px solid var(--vp-c-bg-soft);
-  padding-bottom: 0.3rem;
+  border-bottom-color: var(--vp-c-brand-soft);
 }
 
-/* Paragraphs */
-.vp-doc p {
-  line-height: 1.75; /* Better readability */
-  font-weight: 400;
-  color: var(--vp-c-text-1);
-}
-
-/* Links */
-.vp-doc a {
-  text-decoration-line: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--vp-c-brand-soft);
-  transition: text-decoration-color 0.2s;
-}
-
-.vp-doc a:hover {
-  text-decoration-color: var(--vp-c-brand-1);
-}
-
-/* Tables */
-.vp-doc table {
-  display: table;
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: 8px;
-  overflow: hidden;
-  margin: 20px 0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-}
-
-.vp-doc tr:nth-child(2n) {
-  background-color: var(--vp-c-bg-soft);
-}
-
-.vp-doc th,
-.vp-doc td {
-  border: none;
-  padding: 12px 16px;
-}
-
-.vp-doc th {
-  background-color: var(--vp-c-bg-alt);
-  font-weight: 600;
-  text-align: left;
-  color: var(--vp-c-text-1);
-  border-bottom: 1px solid var(--vp-c-bg-soft);
-}
-
-/* Inline Code */
-.vp-doc :not(pre, h1, h2, h3, h4, h5, h6) > code {
-  color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-}
-
-/* Sidebar Active Link Styling */
+/* Active Sidebar Link - Glowing Stick */
 .VPSidebarItem.is-active > .item > .link {
   color: var(--vp-c-brand-1) !important;
-  font-weight: 600;
+  position: relative;
+}
+
+.VPSidebarItem.is-active > .item > .link::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 4px;
+  background-color: var(--vp-c-brand-1);
+  box-shadow: 0 0 10px var(--vp-c-brand-1);
+}
+
+/* Custom Block Config (Warning/Tip etc) */
+.custom-block.tip {
+  background-color: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: var(--vp-c-text-1);
+}
+.custom-block.tip .custom-block-title {
+  color: var(--vp-c-brand-1);
 }

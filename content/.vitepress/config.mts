@@ -86,5 +86,8 @@ export default defineConfig({
 
     logo: "/logo.svg",
     siteTitle: "Kyrin",
+    search: {
+      provider: "local",
+    },
   },
 });

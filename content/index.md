@@ -10,14 +10,14 @@ hero:
       text: Get Started
       link: /docs/writing-essentials/quick-start
     - theme: alt
-      text: Read Blog
-      link: /blog/
+      text: GitHub
+      link: https://github.com/kyrinjs/kyrin
 
 features:
   - title: Fast
     details: Powered by Bun and Vite.
   - title: Easy
     details: Simple API for humans.
-  - title: Admin Ready
-    details: Managed via Decap CMS.
+  - title: Type Safety
+    details: Implementation of TypeScript.
 ---
