@@ -4,14 +4,14 @@ date: 2025-12-13
 author: A70III
 ---
 
-# Hello World
+# Hello Kyrin
 
-<div class="blog-post-meta">
-  <span>A70III - 2025-12-13</span>
-</div>
+_December 13, 2025 · A70III_
 
-This is the first post on Kyrin blog.
+---
 
-We are using **VitePress** served via **Bun**.
+This is the first post on the Kyrin blog.
 
-This is a placeholder for future content.
+We're building Kyrin — a modern TypeScript framework for Bun. Fast, type-safe, and flexible.
+
+More updates coming soon.

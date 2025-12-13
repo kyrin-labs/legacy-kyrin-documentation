@@ -1,20 +1,13 @@
 # Blog
 
-<p class="subtitle">
-  News, releases, and insights from the Kyrin Framework team
-</p>
+Updates and announcements from the Kyrin team.
 
-<div class="blog-grid">
+---
 
-<a href="/blog/first-post" class="blog-card featured">
-  <div class="blog-card-badge">⭐ Featured</div>
-  <h2 class="blog-card-title">Hello World</h2>
-  <p class="blog-card-desc">Welcome to Kyrin Blog! Stay updated with the latest news and tutorials.</p>
-  <div class="blog-card-meta">
-    <span>👤 Kyrin Team</span>
-    <span>📅 December 2025</span>
-    <span>⏱️ 2 min read</span>
-  </div>
-</a>
+## [Hello Kyrin](/blog/first-post)
 
-</div>
+_December 13, 2025 · A70III_
+
+This is the first post on the Kyrin blog. We're just getting started.
+
+---
