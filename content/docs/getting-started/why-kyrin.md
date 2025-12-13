@@ -4,7 +4,7 @@ title: Why Kyrin?
 
 
 
-# Kyrin Framework
+# Why Kyrin?
 
 ## Overview
 
