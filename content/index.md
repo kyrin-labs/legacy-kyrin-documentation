@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Kyrin Framework
-  text: The High-Performance Framework
+  text: A simple, fast web framework for Bun.
   tagline: Fast, Easy, Bun-powered
   actions:
     - theme: brand

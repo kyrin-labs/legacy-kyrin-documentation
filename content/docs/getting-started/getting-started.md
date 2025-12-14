@@ -1,0 +1,164 @@
+# Getting Started
+
+Welcome to Kyrin — a minimal, fast web framework for [Bun](https://bun.sh).
+
+This guide will walk you through installation, creating your first app, and the core concepts you need to know.
+
+## Requirements
+
+- [Bun](https://bun.sh) >= 1.0.0
+
+If you haven't installed Bun yet, run:
+
+```bash
+curl -fsSL https://bun.sh/install | bash
+```
+
+## Installation
+
+Create a new project and add Kyrin:
+
+```bash
+mkdir my-app
+cd my-app
+bun init
+bun add kyrin
+```
+
+That's it. No build step, no config files, no headaches.
+
+## Hello World
+
+Create `index.ts`:
+
+```typescript
+import { Kyrin } from "kyrin";
+
+const app = new Kyrin();
+
+app.get("/", () => "Hello, Kyrin!");
+
+app.listen(3000);
+```
+
+Run it:
+
+```bash
+bun run index.ts
+```
+
+Open http://localhost:3000 and you should see your greeting.
+
+## Project Structure
+
+Kyrin doesn't enforce any particular project structure. You can organize your code however you want. That said, here's a sensible layout for larger apps:
+
+```
+my-app/
+├── src/
+│   ├── routes/
+│   │   ├── users.ts
+│   │   └── posts.ts
+│   ├── middleware/
+│   │   └── auth.ts
+│   └── index.ts
+├── package.json
+└── tsconfig.json
+```
+
+## Basic Configuration
+
+The `Kyrin` constructor accepts an optional config object:
+
+```typescript
+const app = new Kyrin({
+  port: 3000, // default: 3000
+  hostname: "localhost", // default: "localhost"
+  development: true, // default: false
+});
+```
+
+You can also pass the port directly to `listen()`:
+
+```typescript
+app.listen(8080); // overrides the config port
+```
+
+## Returning Responses
+
+Kyrin automatically handles different return types:
+
+```typescript
+// Return an object → JSON response (application/json)
+app.get("/json", () => ({ message: "Hello" }));
+
+// Return a string → text response (text/plain)
+app.get("/text", () => "Hello");
+
+// Return null or undefined → 204 No Content
+app.delete("/item/:id", () => null);
+
+// Return a Response object → sent as-is
+app.get("/custom", () => new Response("Custom", { status: 201 }));
+```
+
+You can also use the context helpers:
+
+```typescript
+app.get("/data", (c) => c.json({ ok: true }));
+app.get("/page", (c) => c.html("<h1>Hello</h1>"));
+app.get("/message", (c) => c.send("Plain text"));
+```
+
+## What's Next?
+
+Now that you have Kyrin running, explore these topics:
+
+- **[Routes](./routes.md)** — Define paths, handle params, group routes
+- **[Handlers](./handler.md)** — Work with the Context object, parse bodies, send responses
+- **[Middleware](./middleware.md)** — Add global logic, use hooks, create protected routes
+- **[Database](./database.md)** — Query SQLite with a clean, type-safe API
+
+## Quick Reference
+
+Here's a complete mini-app showing the main features:
+
+```typescript
+import { Kyrin, cors, Database } from "kyrin";
+
+const app = new Kyrin();
+const db = new Database({ type: "sqlite", filename: "./app.db" });
+
+// Middleware
+app.use(cors());
+
+// Hooks
+app.onRequest((c) => {
+  c.store.start = Date.now();
+});
+
+app.onResponse((c) => {
+  console.log(`${c.method} ${c.path} - ${Date.now() - c.store.start}ms`);
+});
+
+// Routes
+app.get("/", () => ({ status: "ok" }));
+
+app.get("/users", () => {
+  return db.sql`SELECT * FROM users`.all();
+});
+
+app.get("/users/:id", (c) => {
+  const id = c.param("id");
+  return db.sql`SELECT * FROM users WHERE id = ${id}`.first();
+});
+
+app.post("/users", async (c) => {
+  const { name, email } = await c.body<{ name: string; email: string }>();
+  const result =
+    db.sql`INSERT INTO users (name, email) VALUES (${name}, ${email})`.run();
+  return { id: result.lastInsertRowid };
+});
+
+app.listen(3000);
+```

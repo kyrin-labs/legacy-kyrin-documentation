@@ -11,3 +11,6 @@ _December 13, 2025 · A70III_
 This is the first post on the Kyrin blog. We're just getting started.
 
 ---
+
+> Currently, this project is a solo effort and still in early development.  
+> -A70III

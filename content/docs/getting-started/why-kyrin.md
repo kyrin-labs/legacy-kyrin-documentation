@@ -15,12 +15,11 @@ Setting up a new backend project shouldn't take hours. You don't want to wire up
 Kyrin gives you a solid foundation with sensible defaults. Everything just works out of the box, but nothing is locked in. Use what you need, ignore what you don't.
 
 ```typescript
-import { Kyrin } from "kyrin";
+import { Kyrin, cors } from "kyrin";
 
 const app = new Kyrin();
 
-app.get("/", (c) => c.json({ hello: "world" }));
-
+app.get("/", () => ({ message: "Hello Kyrin!" }));
 app.listen(3000);
 ```
 

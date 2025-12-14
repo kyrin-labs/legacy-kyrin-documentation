@@ -390,3 +390,64 @@ body {
   align-items: center;
   gap: 0.25rem;
 }
+
+/* =========================================
+   Sidebar & On-this-page (TOC) clarity
+   Make group titles, top-level links, and on-page anchors visually distinct
+   ========================================= */
+
+/* Sidebar group titles (sections like "Getting Started", "Fundamental") */
+.VPSidebar .sidebar-group-title,
+.VPSidebar h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin: 0.6rem 0 0.4rem 0;
+  padding-left: 8px;
+  text-transform: none;
+}
+
+/* Sidebar links: top-level vs nested */
+.VPSidebar .item > .link {
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  padding: 6px 8px;
+}
+.VPSidebar .item .children .link {
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  padding-left: 24px;
+  font-size: 0.95rem;
+}
+
+/* On-this-page (table of contents in the right aside) */
+.VPAside h3,
+.VPAside .on-this-page-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.5rem;
+}
+.VPAside ul.toc,
+.VPAside .on-this-page {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.VPAside ul a {
+  display: block;
+  padding: 6px 0;
+  color: var(--vp-c-text-2);
+  font-weight: 500;
+}
+.VPAside ul a.is-active,
+.VPAside ul a.active {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 700;
+}
+
+/* Subtle divider and spacing for the aside area */
+.VPAside {
+  padding-left: 12px;
+  border-left: 1px solid var(--vp-c-divider);
+}

@@ -13,6 +13,12 @@ function getSidebar() {
   // Define sidebar order priority (only show these folders)
   const orderPriority = ["getting-started", "fundamental"];
 
+  // Define explicit file order within specific groups
+  const fileOrder: Record<string, string[]> = {
+    "getting-started": ["why-kyrin", "getting-started"],
+    fundamental: ["routes", "handler", "middleware", "database"],
+  };
+
   // Filter and sort groups by priority
   const filteredGroups = groups.filter((g) => orderPriority.includes(g));
   filteredGroups.sort(
@@ -27,8 +33,18 @@ function getSidebar() {
       .readdirSync(groupPath)
       .filter((file) => file.endsWith(".md"));
 
-    const items = files.map((file) => {
-      const name = file.replace(".md", "");
+    // Normalize names (without extension) and apply explicit ordering if provided
+    const names = files.map((file) => file.replace(".md", ""));
+    const orderedNames = [];
+    const priority = fileOrder[group] || [];
+    for (const n of priority) {
+      if (names.includes(n)) orderedNames.push(n);
+    }
+    for (const n of names) {
+      if (!orderedNames.includes(n)) orderedNames.push(n);
+    }
+
+    const items = orderedNames.map((name) => {
       // Convert dashes to spaces and capitalize for display
       const text = name
         .split("-")

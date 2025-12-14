@@ -1,4 +1,8 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from "vue";
+
+const showNote = ref(true);
+</script>
 
 <template>
   <section class="hero-section">
@@ -24,7 +28,31 @@
       </h1>
 
       <!-- Subtitle -->
-      <p class="hero-subtitle">Modernize Framework For TypeScript with Bun</p>
+      <p class="hero-subtitle">A simple, fast web framework for Bun</p>
+
+      <!-- Project status note -->
+      <div
+        v-if="showNote"
+        class="hero-note"
+        role="note"
+        aria-label="Project status"
+      >
+        <div class="hero-note-inner">
+          <span class="note-icon" aria-hidden>ℹ️</span>
+          <p class="note-text">
+            Currently, this project is a solo effort and still in early
+            development.
+            <br /><span class="note-author">-A70III</span>
+          </p>
+          <button
+            class="note-dismiss"
+            @click="showNote = false"
+            aria-label="Dismiss notice"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
 
       <!-- Actions -->
       <div class="hero-actions">
@@ -57,7 +85,7 @@
       <!-- Quick Install / Coming Soon -->
       <div class="hero-install">
         <span class="install-prompt">$</span>
-        <code class="install-code">coming soon...</code>
+        <code class="install-code">bun add kyrin</code>
       </div>
 
       <!-- Features -->
@@ -319,6 +347,145 @@
 
 .dark .install-code {
   color: #e2e8f0;
+}
+
+/* Project status note - matches feature cards and install box styling */
+.hero-note {
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0;
+  border-radius: 1rem;
+  max-width: 56rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-note-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid #e2e8f0;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.hero-note-inner:hover {
+  border-color: rgba(59, 130, 246, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.08);
+}
+
+.dark .hero-note-inner {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: #334155;
+}
+
+.dark .hero-note-inner:hover {
+  border-color: rgba(56, 189, 248, 0.15);
+  background: rgba(30, 41, 59, 0.7);
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.06);
+}
+
+.note-icon {
+  font-size: 1.25rem;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.note-text {
+  margin: 0;
+  font-weight: 500;
+  color: #0f172a;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  flex: 1;
+  min-width: 200px;
+}
+
+.dark .note-text {
+  color: #e2e8f0;
+}
+
+.note-author {
+  display: inline-block;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-left: 0.35rem;
+  font-size: 0.87rem;
+  color: #475569;
+}
+
+.dark .note-author {
+  color: #cbd5e1;
+}
+
+.note-dismiss {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.dark .note-dismiss {
+  color: #94a3b8;
+}
+
+.note-dismiss:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  transform: scale(1.1);
+}
+
+.dark .note-dismiss:hover {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+@media (max-width: 768px) {
+  .hero-note-inner {
+    padding: 0.75rem 1rem;
+    gap: 0.7rem;
+  }
+  .note-text {
+    font-size: 0.9rem;
+    min-width: 160px;
+  }
+  .note-dismiss {
+    padding: 0.3rem 0.5rem;
+    font-size: 1rem;
+  }
 }
 
 /* Feature Cards */
