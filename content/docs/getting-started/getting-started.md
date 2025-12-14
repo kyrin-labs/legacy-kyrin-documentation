@@ -47,7 +47,7 @@ Run it:
 bun run index.ts
 ```
 
-Open http://localhost:3000 and you should see your greeting.
+Open `http://localhost:3000` and you should see your greeting.
 
 ## Project Structure
 
@@ -114,10 +114,10 @@ app.get("/message", (c) => c.send("Plain text"));
 
 Now that you have Kyrin running, explore these topics:
 
-- **[Routes](./routes.md)** — Define paths, handle params, group routes
-- **[Handlers](./handler.md)** — Work with the Context object, parse bodies, send responses
-- **[Middleware](./middleware.md)** — Add global logic, use hooks, create protected routes
-- **[Database](./database.md)** — Query SQLite with a clean, type-safe API
+- **[Routes](../fundamental/routes.md)** — Define paths, handle params, group routes
+- **[Handlers](../fundamental/handler.md)** — Work with the Context object, parse bodies, send responses
+- **[Middleware](../fundamental/middleware.md)** — Add global logic, use hooks, create protected routes
+- **[Database](../fundamental/database.md)** — Query SQLite with a clean, type-safe API
 
 ## Quick Reference
 

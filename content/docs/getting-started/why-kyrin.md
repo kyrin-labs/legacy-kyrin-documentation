@@ -35,4 +35,4 @@ Kyrin is optimized for Bun from day one. Fast startup, fast requests, fast every
 
 ## What's Next?
 
-Head over to [Core Concepts](/docs/fundamental/core-concepts) to see how it all works.
+Head over to [Core Concepts](../fundamental/routes.md) to see how it all works.
