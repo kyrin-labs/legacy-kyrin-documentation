@@ -76,7 +76,7 @@ function getSidebar() {
 
 export default defineConfig({
   title: "Kyrin Framework",
-  description: "A High-Performance Framework for Bun",
+  description: "A simple, fast web framework for Bun.",
   cleanUrls: true,
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
