@@ -354,63 +354,114 @@ CORS preflight (OPTIONS) requests are handled automatically. The response includ
 - `Access-Control-Allow-Headers`
 - `Access-Control-Max-Age`
 - `Access-Control-Allow-Credentials` (if enabled)
-
 ---
 
-# Complete Example
+# Logger Plugin
+
+NestJS-style logging middleware for Kyrin framework.
+
+```bash
+bun add @kyrin/logger
+```
+
+## Basic Usage
 
 ```typescript
-import { Kyrin, cors } from "kyrin";
+import { Kyrin } from "kyrin";
+import { logger } from "@kyrin/logger";
 
 const app = new Kyrin();
+app.use(logger());
 
-// CORS
+app.get("/", () => "Hello");
+app.listen(3000);
+```
+
+Output:
+
+```
+[Kyrin] 2025-12-15 01:25:33     LOG [HTTP] GET     / 200 +2ms
+```
+
+## Configuration
+
+```typescript
 app.use(
-  cors({
-    origin: "https://myapp.com",
-    credentials: true,
+  logger({
+    enabled: true, // Enable/disable logging
+    timestamp: true, // Show timestamp
+    colorize: true, // Enable ANSI colors
+    context: "HTTP", // Context name in brackets
+    level: "log", // Minimum log level
+    skip: ["/health"], // Paths to skip
+    logQuery: true, // Show query parameters
   })
 );
+```
 
-// Timing
-app.onRequest((c) => {
-  c.store.start = Date.now();
-});
+## Skipping Paths
 
-app.onResponse((c) => {
-  const ms = Date.now() - c.store.start;
-  console.log(`${c.method} ${c.path} - ${ms}ms`);
-});
+```typescript
+// Array of paths
+app.use(logger({ skip: ["/health", "/metrics"] }));
 
-// Error handling
-app.use(async (c, next) => {
-  try {
-    await next();
-  } catch (err) {
-    console.error("Error:", err);
-    return c.json({ error: "Internal server error" }, 500);
-  }
-});
+// Or function
+app.use(logger({ skip: (path) => path.startsWith("/internal") }));
+```
 
-// Auth middleware
-const auth = async (c, next) => {
-  const token = c.header("Authorization");
-  if (!token) {
-    return c.json({ error: "Unauthorized" }, 401);
-  }
-  c.store.userId = 1; // Parse from token
-  await next();
-};
+## Log Levels
 
-// Public routes
-app.get("/", () => ({ status: "ok" }));
-app.get("/health", () => "healthy");
+From lowest to highest: `verbose` → `debug` → `log` → `warn` → `error`
 
-// Protected routes
-app.guard(auth, (app) => {
-  app.get("/me", (c) => ({ userId: c.store.userId }));
-  app.get("/data", () => ({ secret: "data" }));
-});
+```typescript
+// Only show warnings and errors
+app.use(logger({ level: "warn" }));
+```
 
-app.listen(3000);
+## Status Code Colors
+
+| Range | Color  | Meaning      |
+| ----- | ------ | ------------ |
+| 2xx   | Green  | Success      |
+| 3xx   | Cyan   | Redirect     |
+| 4xx   | Yellow | Client Error |
+| 5xx   | Red    | Server Error |
+
+## Custom Format
+
+```typescript
+app.use(
+  logger({
+    format: (data) => `${data.method} ${data.path} - ${data.statusCode}`,
+  })
+);
+```
+
+Available data: `method`, `path`, `statusCode`, `duration`, `timestamp`, `context`
+
+## Color Utilities
+
+```typescript
+import { colorMethod, colorStatus, formatDuration } from "@kyrin/logger";
+
+app.use(
+  logger({
+    format: (data) => {
+      return `${colorMethod(data.method)} ${colorStatus(data.statusCode)}`;
+    },
+  })
+);
+```
+
+## Environment Examples
+
+```typescript
+// Development
+app.use(logger({ colorize: true, level: "verbose" }));
+
+// Production
+app.use(logger({ colorize: false, skip: ["/health"] }));
+
+// Testing
+app.use(logger({ enabled: false }));
 ```
