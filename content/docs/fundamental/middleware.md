@@ -361,14 +361,14 @@ CORS preflight (OPTIONS) requests are handled automatically. The response includ
 NestJS-style logging middleware for Kyrin framework.
 
 ```bash
-bun add @kyrin/logger
+bun add @kyrinjs/logger
 ```
 
 ## Basic Usage
 
 ```typescript
 import { Kyrin } from "kyrin";
-import { logger } from "@kyrin/logger";
+import { logger } from "@kyrinjs/logger";
 
 const app = new Kyrin();
 app.use(logger());
@@ -442,7 +442,7 @@ Available data: `method`, `path`, `statusCode`, `duration`, `timestamp`, `contex
 ## Color Utilities
 
 ```typescript
-import { colorMethod, colorStatus, formatDuration } from "@kyrin/logger";
+import { colorMethod, colorStatus, formatDuration } from "@kyrinjs/logger";
 
 app.use(
   logger({
