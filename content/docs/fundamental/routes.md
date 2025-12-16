@@ -110,8 +110,6 @@ import { userRouter } from "./routes/user";
 
 const app = new Kyrin()
 
-app.use("/users",userRouter)
-
 // Mouted them
 app.route("/users", userRouter); // /users, /users/:id
 
@@ -125,7 +123,7 @@ This keeps your code organized and makes route handlers reusable.
 Use `guard()` to wrap a group of routes with a middleware:
 
 ```typescript
-const auth = async (c, next) => {
+const auth = async (c:any, next:any) => {
   const token = c.header("Authorization");
   if (!token) {
     return c.json({ error: "Unauthorized" }, 401);
@@ -136,8 +134,8 @@ const auth = async (c, next) => {
 };
 
 app.guard(auth, (app) => {
-  app.get("/profile", (c) => c.store.user);
-  app.get("/settings", (c) => ({ user: c.store.user }));
+  app.get("/profile", (c:any) => c.store.user);
+  app.get("/settings", (c:any) => ({ user: c.store.user }));
 });
 ```
 

@@ -31,14 +31,14 @@ Get dynamic path segments with `c.param()`:
 ```typescript
 // GET /users/42
 app.get("/users/:id", (c) => {
-  const id = c.params.id; // "42"
+  const id = c.param("id"); // "42"
   return { id };
 });
 
 // GET /posts/123/comments/456
 app.get("/posts/:postId/comments/:commentId", (c) => {
-  const postId = c.params.postId; // "123"
-  const commentId = c.params.commentId; // "456"
+  const postId = c.param("postId"); // "123"
+  const commentId = c.param("commentId"); // "456"
   return { postId, commentId };
 });
 ```
