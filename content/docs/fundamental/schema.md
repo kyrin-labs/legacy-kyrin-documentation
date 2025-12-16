@@ -9,7 +9,9 @@ import { Database, model, string, number, boolean } from "kyrin";
 
 // Define a model
 const User = model("users", {
-  id: number(),
+  // id: number(), 
+  // currently kyrin handle auto define id attribute name 'id' 
+  // on create table but we have plan to define primary key function for optional use
   name: string(),
   email: string().optional(),
   isActive: boolean().default(true),
@@ -36,7 +38,9 @@ Chain modifiers to customize column behavior:
 
 ```typescript
 const Post = model("posts", {
-  id: number(),
+  // id: number(),
+  // currently kyrin handle auto define id attribute name 'id' 
+  // on create table but we have plan to define primary key function for optional use
   title: string(),
   subtitle: string().optional(), // NULL allowed
   views: number().default(0), // Default value
@@ -131,7 +135,9 @@ Access the inferred TypeScript type:
 
 ```typescript
 const User = model("users", {
-  id: number(),
+  // id: number(),
+  // id: number(), currently kyrin handle auto define id attribute name 'id' 
+  // on create table but we have plan to define primary key function for optional use
   name: string(),
   email: string().optional(),
 });
@@ -152,7 +158,9 @@ The `id` column is automatically set as `PRIMARY KEY AUTOINCREMENT`:
 
 ```typescript
 const User = model("users", {
-  id: number(),
+  // id: number(),
+  // currently kyrin handle auto define id attribute name 'id' 
+  // on create table but we have plan to define primary key function for optional use
   name: string(),
   isActive: boolean().default(true),
 });
