@@ -16,13 +16,13 @@ function getSidebar() {
   // Define explicit file order within specific groups
   const fileOrder: Record<string, string[]> = {
     "getting-started": ["why-kyrin", "getting-started"],
-    fundamental: ["routes", "handler", "middleware", "database"],
+    fundamental: ["routes", "handler", "middleware", "database", "schema"],
   };
 
   // Filter and sort groups by priority
   const filteredGroups = groups.filter((g) => orderPriority.includes(g));
   filteredGroups.sort(
-    (a, b) => orderPriority.indexOf(a) - orderPriority.indexOf(b)
+    (a, b) => orderPriority.indexOf(a) - orderPriority.indexOf(b),
   );
 
   const sidebar = [];
