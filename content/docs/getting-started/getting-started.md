@@ -84,6 +84,43 @@ You can also pass the port directly to `listen()`:
 app.listen(8080); // overrides the config port
 ```
 
+## Development Mode
+
+Control error response visibility with the `development` option.
+
+### Usage
+
+```typescript
+import { Kyrin } from "kyrin";
+
+const app = new Kyrin({ development: true });  // Show error details
+const app = new Kyrin({ development: false }); // Hide error details (default)
+```
+
+### Response Comparison
+
+#### `development: false` (Production)
+```
+Internal Server Error
+```
+
+#### `development: true` (Development)
+```
+Error: TypeError: undefined is not an object
+
+TypeError: undefined is not an object
+    at <anonymous> (/src/handlers/user.ts:36:21)
+    at handleRequest (/node_modules/kyrin/src/core/kyrin.ts:228:44)
+```
+
+### Recommendation
+
+```typescript
+const app = new Kyrin({
+  development: process.env.NODE_ENV !== "production",
+});
+```
+
 ## Returning Responses
 
 Kyrin automatically handles different return types:
