@@ -98,6 +98,30 @@ app.post("/users", async (c) => {
 });
 ```
 
+#### Constraints
+
+Use `c.body()` and define `(c: any)` to parse JSON request body with flexible type:
+
+```typescript
+app.post("/users", async (c:any) => {
+  const body = await c.body();
+  return { received: body };
+});
+
+app.post("/users", async (c: any) => {
+  const body = await c.body();
+  const response = `Hello ${body.name}!`;
+  return { message: response };
+});
+
+// minimal version
+app.post("/users", async (c: any) => ({
+  message: `Hello ${(await c.body()).name}!`,
+}));
+```
+
+Force `await` and `async` function to do this!!
+
 ### Plain Text
 
 Get raw text body:
