@@ -81,24 +81,39 @@ Query parameters are also strings (or null if not present).
 
 For larger apps, split routes into separate routers and mount them with a prefix:
 
+Basic `user.ts` Routes File:
 ```typescript
-import { Kyrin, Router } from "kyrin";
+// src/routes/user.ts
+import { Router } from "kyrin"
 
-// Create a sub-router
-const userRouter = new Router();
-userRouter.get("/", () => "List users");
-userRouter.get("/:id", (c) => `User ${c.param("id")}`);
-userRouter.post("/", () => "Create user");
+export const userRouter = new Router()
 
-// Create another sub-router
-const postRouter = new Router();
-postRouter.get("/", () => "List posts");
-postRouter.get("/:id", (c) => `Post ${c.param("id")}`);
+userRouter.get('/',()=>{
+	return {"message":"Hello User Kyrin"}
+})
 
-// Mount them
-const app = new Kyrin();
+userRouter.get('/:id',(c)=>{
+	return {"message":"User Found"}
+})
+
+userRouter.post('/create',(c)=>{
+	return {"message":"User Created"}
+})
+```
+
+Main File `index.ts`:
+
+```typescript
+// src/index.ts
+import { Kyrin } from "kyrin"
+import { userRouter } from "./routes/user";
+
+const app = new Kyrin()
+
+app.use("/users",userRouter)
+
+// Mouted them
 app.route("/users", userRouter); // /users, /users/:id
-app.route("/posts", postRouter); // /posts, /posts/:id
 
 app.listen(3000);
 ```
