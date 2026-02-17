@@ -75,6 +75,7 @@ const app = new Kyrin({
   port: 3000, // default: 3000
   hostname: "localhost", // default: "localhost"
   development: true, // default: false
+  onError: (err, c) => c.json({ error: err.message }, 500), // custom error handler
 });
 ```
 
@@ -198,4 +199,49 @@ app.post("/users", async (c) => {
 });
 
 app.listen(3000);
+```
+
+## Request Validation
+
+Validate request bodies with Zod schemas:
+
+```typescript
+import { z } from "zod";
+
+const userSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email()
+});
+
+app.post("/users", userSchema, (c) => {
+  const body = c.body(); // Already validated & typed
+  return c.json({ created: body.name });
+});
+```
+
+## Static Files
+
+Serve static assets:
+
+```typescript
+// Serve files from ./public directory
+app.static("./public");
+
+// With URL prefix
+app.static("./assets", { prefix: "/assets" });
+```
+
+## Custom Error Handler
+
+Handle errors globally:
+
+```typescript
+const app = new Kyrin({
+  onError: (err, c) => {
+    if (err.name === "ZodError") {
+      return c.json({ error: "Validation failed" }, 400);
+    }
+    return c.json({ error: err.message }, 500);
+  }
+});
 ```

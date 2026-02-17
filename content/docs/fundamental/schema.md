@@ -48,12 +48,31 @@ const Post = model("posts", {
 });
 ```
 
-| Modifier          | Effect              |
-| ----------------- | ------------------- |
-| `.optional()`     | Removes NOT NULL    |
-| `.default(value)` | Adds DEFAULT clause |
-| `.nullable()`     | Allows NULL         |
-| `.array()`        | Stored as JSON TEXT |
+| Modifier          | Effect                   |
+| ----------------- | ------------------------ |
+| `.optional()`     | Removes NOT NULL         |
+| `.default(value)` | Adds DEFAULT clause      |
+| `.nullable()`     | Allows NULL              |
+| `.array()`        | Stored as JSON TEXT      |
+| `.pk()`           | Set as PRIMARY KEY       |
+
+## Custom Primary Key
+
+By default, the `id` column becomes `INTEGER PRIMARY KEY AUTOINCREMENT`. Use `.pk()` for custom primary keys:
+
+```typescript
+const Product = model("products", {
+  sku: string().pk(),        // sku is primary key
+  name: string(),
+  price: number()
+});
+
+// Usage - same API, different primary key
+const product = Product.create(db, { sku: "ABC123", name: "Laptop" });
+const found = Product.findOne(db, { sku: "ABC123" });
+Product.update(db, { sku: "ABC123" }, { price: 999 });
+Product.delete(db, { sku: "ABC123" });
+```
 
 ## Syncing
 

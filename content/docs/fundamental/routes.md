@@ -209,18 +209,53 @@ app.all("/*", (c) => {
 
 Note: Wildcard (`*`) matching is supported for catch-all patterns.
 
+## Request Validation
+
+Validate request body using Zod schemas:
+
+```typescript
+import { z } from "zod";
+
+const userSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  age: z.number().optional()
+});
+
+// Pass schema as 2nd argument
+app.post("/users", userSchema, (c) => {
+  const body = c.body(); // Already validated & typed
+  return c.json({ created: body.name });
+});
+```
+
+The schema provides automatic TypeScript type inference:
+
+```typescript
+app.post("/users", userSchema, (c) => {
+  const data = c.body();
+  console.log(data.name);  // TypeScript knows this is string
+  console.log(data.email); // TypeScript knows this is string
+  console.log(data.age);   // TypeScript knows this is number | undefined
+});
+```
+
 ## Complete Example
 
 ```typescript
 import { Kyrin, Router } from "kyrin";
+import { z } from "zod";
 
 // API routes
 const api = new Router();
 api.get("/health", () => ({ status: "ok" }));
 api.get("/users", () => [{ id: 1, name: "Alice" }]);
 api.get("/users/:id", (c) => ({ id: c.param("id") }));
-api.post("/users", async (c) => {
-  const body = await c.body<{ name: string }>();
+
+// With validation
+const userSchema = z.object({ name: z.string() });
+api.post("/users", userSchema, (c) => {
+  const body = c.body();
   return { created: body.name };
 });
 
