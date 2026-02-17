@@ -7,11 +7,9 @@ Define database tables using TypeScript and sync them automatically.
 ```typescript
 import { Database, model, string, number, boolean } from "kyrin";
 
-// Define a model
+// Define a model with id column
 const User = model("users", {
-  // id: number(), 
-  // currently kyrin handle auto define id attribute name 'id' 
-  // on create table but we have plan to define primary key function for optional use
+  id: number(), // Primary key (auto-increment)
   name: string(),
   email: string().optional(),
   isActive: boolean().default(true),
@@ -23,14 +21,17 @@ db.register(User);
 db.sync({ force: true }); // Creates table
 ```
 
+> **Note:** The `id` column must be explicitly defined. When named `id`, it automatically becomes `INTEGER PRIMARY KEY AUTOINCREMENT`.
+
 ## Type Functions
 
-| Function    | SQL Type      | Example             |
-| ----------- | ------------- | ------------------- |
-| `string()`  | TEXT          | `name: string()`    |
-| `number()`  | INTEGER       | `age: number()`     |
-| `boolean()` | INTEGER (0/1) | `active: boolean()` |
-| `date()`    | TEXT (ISO)    | `createdAt: date()` |
+| Function    | SQL Type      | Example                   |
+| ----------- | ------------- | ------------------------- |
+| `string()`  | TEXT          | `name: string()`          |
+| `number()`  | INTEGER       | `age: number()`           |
+| `boolean()` | INTEGER (0/1) | `active: boolean()`       |
+| `date()`    | TEXT (ISO)    | `createdAt: date()`       |
+| `array()`   | TEXT (JSON)   | `tags: string().array()`  |
 
 ## Modifiers
 
@@ -38,9 +39,7 @@ Chain modifiers to customize column behavior:
 
 ```typescript
 const Post = model("posts", {
-  // id: number(),
-  // currently kyrin handle auto define id attribute name 'id' 
-  // on create table but we have plan to define primary key function for optional use
+  id: number(), // Primary key (auto-increment)
   title: string(),
   subtitle: string().optional(), // NULL allowed
   views: number().default(0), // Default value
@@ -135,9 +134,7 @@ Access the inferred TypeScript type:
 
 ```typescript
 const User = model("users", {
-  // id: number(),
-  // id: number(), currently kyrin handle auto define id attribute name 'id' 
-  // on create table but we have plan to define primary key function for optional use
+  id: number(), // Primary key (auto-increment)
   name: string(),
   email: string().optional(),
 });
@@ -158,9 +155,7 @@ The `id` column is automatically set as `PRIMARY KEY AUTOINCREMENT`:
 
 ```typescript
 const User = model("users", {
-  // id: number(),
-  // currently kyrin handle auto define id attribute name 'id' 
-  // on create table but we have plan to define primary key function for optional use
+  id: number(), // Primary key (auto-increment)
   name: string(),
   isActive: boolean().default(true),
 });
@@ -189,6 +184,6 @@ db.sync({ force: true });
 ## Best Practices
 
 1. **Use `force: true` only in development** - It drops all data
-2. **Always have an `id` column** - Auto-generates primary key
+2. **Always define an `id` column** - Creates INTEGER PRIMARY KEY AUTOINCREMENT
 3. **Use `.optional()` for nullable fields** - Cleaner than `.nullable()`
-4. **Use `.default()` for sensible defaults** - Reduces null checks
+4. **Use `.default()` for sensible defaults** - Applied at database level

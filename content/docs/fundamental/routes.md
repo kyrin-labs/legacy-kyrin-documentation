@@ -174,14 +174,22 @@ You don't need to do anything special — the framework handles this automatical
 
 ## Trailing Slashes
 
-Kyrin treats `/users` and `/users/` as different paths. If you want to handle both:
+Kyrin treats `/users` and `/users/` as the same path (both match the route). You don't need to handle them separately:
 
 ```typescript
 app.get("/users", handler);
-app.get("/users/", handler);
 
-// Or use a redirect
+// Both URLs work:
+// GET /users    -> matches
+// GET /users/   -> also matches
+```
+
+If you need strict trailing slash handling, use explicit routes with redirects:
+
+```typescript
+// Redirect /users/ to /users
 app.get("/users/", (c) => c.redirect("/users", 301));
+app.get("/users", handler);
 ```
 
 ## 404 Handling
