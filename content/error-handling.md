@@ -1,8 +1,8 @@
 # Error Handling
 
-กำหนด custom error handler เพื่อจัดการ error ทั้งหมดในแอป
+Define custom error handlers to handle all errors in your app.
 
-## การใช้งาน
+## Basic Usage
 
 ```typescript
 const app = new Kyrin({
@@ -13,7 +13,7 @@ const app = new Kyrin({
 });
 ```
 
-## ตัวอย่าง Advanced
+## Advanced Example
 
 ```typescript
 const app = new Kyrin({
@@ -36,6 +36,6 @@ const app = new Kyrin({
 
 ## Default Behavior
 
-ถ้าไม่กำหนด `onError`:
-- **Development mode**: แสดง error details พร้อม stack trace
-- **Production mode**: แสดง "Internal Server Error" เท่านั้น
+If you don't define `onError`:
+- **Development mode**: Shows error details with stack trace
+- **Production mode**: Shows "Internal Server Error" only

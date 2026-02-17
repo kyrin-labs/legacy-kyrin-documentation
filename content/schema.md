@@ -1,8 +1,8 @@
 # Schema
 
-กำหนด database schema ด้วย TypeScript แล้ว sync ไปยัง SQLite อัตโนมัติ
+Define database schema with TypeScript and sync to SQLite automatically.
 
-## กำหนด Model
+## Define Model
 
 ```typescript
 import { model, string, number, boolean, date } from "kyrin";
@@ -19,11 +19,11 @@ const User = model("users", {
 
 ## Custom Primary Key
 
-ใช้ `.pk()` เพื่อกำหนด primary key เอง (แทน default `id`):
+Use `.pk()` to define your own primary key (instead of default `id`):
 
 ```typescript
 const Product = model("products", {
-  sku: string().pk(),        // sku เป็น primary key
+  sku: string().pk(),        // sku is primary key
   name: string(),
   price: number()
 });
@@ -37,26 +37,26 @@ const Order = model("orders", {
 
 ## Modifiers
 
-| Modifier | คำอธิบาย |
-|----------|----------|
-| `.optional()` | ค่า optional (nullable) |
+| Modifier | Description |
+|----------|-------------|
+| `.optional()` | Optional value (nullable) |
 | `.default(v)` | Default value |
-| `.nullable()` | รองรับ null |
+| `.nullable()` | Allows null |
 | `.array()` | Array of values |
-| `.pk()` | กำหนดเป็น Primary Key |
+| `.pk()` | Set as Primary Key |
 
 ## Sync Schema
 
 ```typescript
 db.register(User);
 
-// Safe mode (เพิ่ม column ใหม่เท่านั้น)
+// Safe mode (adds new columns only)
 db.sync();
 
-// Force mode (ลบแล้วสร้างใหม่)
+// Force mode (drops and recreates)
 db.sync({ force: true });
 
-// Dry run (ดู SQL ที่จะ run)
+// Dry run (see SQL without executing)
 db.sync({ dryRun: true });
 ```
 

@@ -1,8 +1,8 @@
 # Static Files
 
-Serve static files (CSS, JS, images) จาก directory
+Serve static files (CSS, JS, images) from a directory.
 
-## การใช้งาน
+## Usage
 
 ```typescript
 // Basic - serve files from ./public at root
@@ -12,7 +12,7 @@ app.static("./public");
 app.static("./assets", { prefix: "/assets" });
 ```
 
-## โครงสร้างไฟล์
+## File Structure
 
 ```
 project/
@@ -35,5 +35,5 @@ app.static("./public");
 
 ## Security
 
-- ป้องกัน directory traversal (ไม่สามารถเข้าถึงไฟล์นอก root directory ได้)
-- Directory listing ถูก disable โดยอัตโนมัติ
+- Prevents directory traversal (cannot access files outside root directory)
+- Directory listing is automatically disabled

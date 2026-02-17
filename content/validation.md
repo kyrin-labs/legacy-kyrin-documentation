@@ -1,8 +1,8 @@
 # Request Validation
 
-Validate request body ด้วย Zod schema โดยตรงใน route definition
+Validate request body with Zod schema directly in route definition.
 
-## การใช้งาน
+## Usage
 
 ```typescript
 import { z } from "zod";
@@ -22,21 +22,21 @@ app.post("/users", userSchema, (c) => {
 
 ## Type Safety
 
-Schema จะให้ TypeScript type inference อัตโนมัติ:
+Schema provides automatic TypeScript type inference:
 
 ```typescript
 app.post("/users", userSchema, (c) => {
   const data = c.body();
-  // data มี type จาก schema แล้ว
-  console.log(data.name);     // ✅ string
-  console.log(data.email);    // ✅ string  
-  console.log(data.age);      // ✅ number | undefined
+  // data is typed from the schema
+  console.log(data.name);     // string
+  console.log(data.email);    // string  
+  console.log(data.age);      // number | undefined
 });
 ```
 
 ## Error Handling
 
-ถ้า validation fail จะ throw error ไปยัง error handler:
+If validation fails, it throws an error to the error handler:
 
 ```typescript
 const app = new Kyrin({
@@ -52,7 +52,7 @@ const app = new Kyrin({
 });
 ```
 
-## รองรับทุก HTTP Method
+## Supported HTTP Methods
 
 ```typescript
 app.post("/users", schema, handler);

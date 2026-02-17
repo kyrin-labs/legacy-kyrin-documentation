@@ -1,8 +1,8 @@
 # Error Handling
 
-กำหนด custom error handler เพื่อจัดการ error ทั้งหมดในแอป
+Define custom error handlers to handle all errors in your app.
 
-## การใช้งาน
+## Usage
 
 ```typescript
 const app = new Kyrin({
@@ -15,7 +15,7 @@ const app = new Kyrin({
 
 ## Validation Errors
 
-ร่วมกับ Zod validation:
+Works with Zod validation:
 
 ```typescript
 import { z } from "zod";
@@ -41,6 +41,6 @@ app.post("/users", userSchema, (c) => {
 
 ## Default Behavior
 
-ถ้าไม่กำหนด `onError`:
-- **Development mode**: แสดง error details พร้อม stack trace
-- **Production mode**: แสดง "Internal Server Error" เท่านั้น
+If you don't define `onError`:
+- **Development mode**: Shows error details with stack trace
+- **Production mode**: Shows "Internal Server Error" only
