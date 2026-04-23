@@ -1,15 +1,33 @@
 # Database
 
-Kyrin includes a built-in database module with a clean, type-safe API. Currently supports SQLite via Bun's native driver.
+Kyrin includes a built-in database module with a clean, type-safe API. Supports SQLite, MySQL, and PostgreSQL.
 
 ## Getting Started
+
+Choose your database:
 
 ```typescript
 import { Database } from "kyrin";
 
-const db = new Database({
-  type: "sqlite",
-  filename: "./app.db", // or ":memory:" for in-memory
+// SQLite
+const sqlite = new Database({ type: "sqlite", filename: "./app.db" });
+
+// MySQL
+const mysql = new Database({
+  type: "mysql",
+  host: "localhost",
+  database: "myapp",
+  username: "root",
+  password: "pass",
+});
+
+// PostgreSQL
+const postgres = new Database({
+  type: "postgres",
+  host: "localhost",
+  database: "myapp",
+  username: "postgres",
+  password: "pass",
 });
 ```
 
@@ -18,80 +36,191 @@ Or use a connection string:
 ```typescript
 import { database } from "kyrin";
 
-const db = database("sqlite:./app.db");
-const memoryDb = database("sqlite::memory:");
+const sqlite = database("sqlite:./app.db");
+const mysql = database("mysql://user:pass@localhost:3306/myapp");
+const postgres = database("postgres://user:pass@localhost:5432/myapp");
 ```
 
-## Configuration Options
+---
 
-SQLite config:
+## SQLite
+
+### Configuration
 
 ```typescript
 const db = new Database({
   type: "sqlite",
-  filename: "./app.db", // Path to database file (default: ":memory:")
-  readonly: false, // Read-only mode (default: false)
-  create: true, // Create file if not exists (default: true)
-  wal: true, // Enable WAL mode for performance (default: true)
+  filename: "./app.db",
+  readonly: false,
+  create: true,
+  wal: true,
 });
 ```
 
-## The sql Tagged Template
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `filename` | string | `:memory:` | Path to database file |
+| `readonly` | boolean | `false` | Read-only mode |
+| `create` | boolean | `true` | Create file if not exists |
+| `wal` | boolean | `true` | Enable WAL mode |
 
-The easiest way to query is using the `sql` tagged template:
+### Connection String
 
 ```typescript
-// Select all
+database("sqlite:./app.db")
+database("sqlite::memory:")
+```
+
+### Query Example
+
+```typescript
 const users = db.sql`SELECT * FROM users`.all();
-
-// Select with parameter
 const user = db.sql`SELECT * FROM users WHERE id = ${id}`.first();
+db.sql`INSERT INTO users (name) VALUES (${name})`.run();
+```
 
-// Insert
+---
+
+## MySQL
+
+### Configuration
+
+```typescript
+const db = new Database({
+  type: "mysql",
+  host: "localhost",
+  port: 3306,
+  database: "myapp",
+  username: "root",
+  password: "pass",
+  ssl: false,
+});
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `host` | string | `localhost` | Database host |
+| `port` | number | `3306` | Database port |
+| `database` | string | `mysql` | Database name |
+| `username` | string | `root` | Database user |
+| `password` | string | `` | Database password |
+| `ssl` | boolean | `false` | Enable SSL connection |
+
+### Connection String
+
+```typescript
+database("mysql://user:pass@localhost:3306/myapp")
+database("mysql://user:pass@localhost:3306/myapp?ssl=true")
+```
+
+### Query Example
+
+MySQL queries are async:
+
+```typescript
+const users = await db.sql`SELECT * FROM users`.all();
+const user = await db.sql`SELECT * FROM users WHERE id = ${id}`.first();
+await db.sql`INSERT INTO users (name) VALUES (${name})`.run();
+```
+
+---
+
+## PostgreSQL
+
+### Configuration
+
+```typescript
+const db = new Database({
+  type: "postgres",
+  host: "localhost",
+  port: 5432,
+  database: "myapp",
+  username: "postgres",
+  password: "pass",
+  ssl: false,
+});
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `host` | string | `localhost` | Database host |
+| `port` | number | `5432` | Database port |
+| `database` | string | `postgres` | Database name |
+| `username` | string | `postgres` | Database user |
+| `password` | string | `` | Database password |
+| `ssl` | boolean | `false` | Enable SSL connection |
+
+### Connection String
+
+```typescript
+database("postgres://user:pass@localhost:5432/myapp")
+database("postgresql://user:pass@localhost:5432/myapp?ssl=true")
+```
+
+### Query Example
+
+PostgreSQL queries are async:
+
+```typescript
+const users = await db.sql`SELECT * FROM users`.all();
+const user = await db.sql`SELECT * FROM users WHERE id = ${id}`.first();
+await db.sql`INSERT INTO users (name) VALUES (${name})`.run();
+```
+
+---
+
+## Query API
+
+All databases share the same query API. Parameters are automatically escaped — no SQL injection.
+
+### sql Tagged Template
+
+```typescript
+const users = db.sql`SELECT * FROM users`.all();
+const user = db.sql`SELECT * FROM users WHERE id = ${id}`.first();
 db.sql`INSERT INTO users (name, email) VALUES (${name}, ${email})`.run();
-
-// Update
 db.sql`UPDATE users SET name = ${name} WHERE id = ${id}`.run();
-
-// Delete
 db.sql`DELETE FROM users WHERE id = ${id}`.run();
 ```
 
-Parameters are automatically escaped — no SQL injection worries.
+### Query Methods
 
-## Query Methods
+| Method | Description | Returns |
+|--------|-------------|---------|
+| `.all()` | Get all matching rows | `T[]` |
+| `.first()` | Get first row | `T | null` |
+| `.run()` | Execute DML | `{ changes, lastInsertRowid }` |
 
-### `.all()` — Get Multiple Rows
+### Parameter Placeholders
 
-Returns an array of all matching rows:
-
-```typescript
-const users = db.sql`SELECT * FROM users`.all();
-// [{ id: 1, name: "Alice" }, { id: 2, name: "Bob" }]
-
-const active = db.sql`SELECT * FROM users WHERE active = ${true}`.all();
-```
-
-### `.first()` — Get Single Row
-
-Returns the first matching row, or `null`:
+| Database | Placeholder |
+|----------|-------------|
+| SQLite | `?` |
+| MySQL | `?` |
+| PostgreSQL | `$1`, `$2`, ... |
 
 ```typescript
-const user = db.sql`SELECT * FROM users WHERE id = ${1}`.first();
-// { id: 1, name: "Alice" } or null
+// SQLite & MySQL
+db.query("SELECT * FROM users WHERE age > ?", [18]);
+db.queryOne("SELECT * FROM users WHERE id = ?", [1]);
+db.run("INSERT INTO users (name) VALUES (?)", ["Alice"]);
+
+// PostgreSQL
+db.query("SELECT * FROM users WHERE age > $1", [18]);
+db.queryOne("SELECT * FROM users WHERE id = $1", [1]);
+db.run("INSERT INTO users (name) VALUES ($1)", ["Alice"]);
 ```
 
-### `.run()` — Execute Statement
-
-For INSERT, UPDATE, DELETE. Returns affected rows and last insert ID:
+### Traditional Methods
 
 ```typescript
-const result = db.sql`INSERT INTO users (name) VALUES (${"Alice"})`.run();
-// { changes: 1, lastInsertRowid: 1 }
-
-const updated = db.sql`UPDATE users SET active = ${true} WHERE id = ${1}`.run();
-// { changes: 1, lastInsertRowid: 1 }
+const users = db.query("SELECT * FROM users");
+const user = db.queryOne("SELECT * FROM users WHERE id = ?", [1]);
+const result = db.run("INSERT INTO users (name) VALUES (?)", ["Alice"]);
+db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY)");
 ```
+
+---
 
 ## Type Safety
 
@@ -111,23 +240,55 @@ const user = db.sql<User>`SELECT * FROM users WHERE id = ${id}`.first();
 // user: User | null
 ```
 
-## Alternative Query Methods
+---
 
-If you prefer traditional method calls:
+## Transactions
+
+Wrap multiple operations in a transaction:
 
 ```typescript
-// query() — returns array
-const users = db.query<User>("SELECT * FROM users WHERE age > ?", [18]);
+// SQLite (sync)
+db.transaction(() => {
+  db.sql`INSERT INTO users (name) VALUES (${"Alice"})`.run();
+  db.sql`INSERT INTO users (name) VALUES (${"Bob"})`.run();
+});
 
-// queryOne() — returns single row or null
-const user = db.queryOne<User>("SELECT * FROM users WHERE id = ?", [1]);
-
-// run() — for INSERT/UPDATE/DELETE
-const result = db.run("INSERT INTO users (name) VALUES (?)", ["Alice"]);
-
-// exec() — for DDL (no parameters)
-db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)");
+// MySQL/PostgreSQL (async)
+await db.transaction(async () => {
+  await db.sql`INSERT INTO users (name) VALUES (${"Alice"})`.run();
+  await db.sql`INSERT INTO users (name) VALUES (${"Bob"})`.run();
+});
 ```
+
+Auto rollback on error:
+
+```typescript
+try {
+  db.transaction(() => {
+    db.sql`INSERT INTO users (name) VALUES (${"Alice"})`.run();
+    throw new Error("Something went wrong");
+  });
+} catch (err) {
+  // Alice was not inserted — transaction rolled back
+}
+```
+
+---
+
+## Prepared Statements
+
+For repeated queries:
+
+```typescript
+const findUser = db.prepare("SELECT * FROM users WHERE id = ?");
+
+const user1 = await findUser.get(1);
+const user2 = await findUser.get(2);
+
+await findUser.finalize();
+```
+
+---
 
 ## Schema Creation
 
@@ -142,93 +303,23 @@ db.exec(`
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
   )
 `);
-
-db.exec(`
-  CREATE TABLE IF NOT EXISTS posts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
-    title TEXT NOT NULL,
-    content TEXT,
-    FOREIGN KEY (user_id) REFERENCES users(id)
-  )
-`);
 ```
 
-## Transactions
-
-Wrap multiple operations in a transaction:
-
-```typescript
-db.transaction(() => {
-  db.sql`INSERT INTO users (name) VALUES (${"Alice"})`.run();
-  db.sql`INSERT INTO users (name) VALUES (${"Bob"})`.run();
-  db.sql`INSERT INTO users (name) VALUES (${"Charlie"})`.run();
-});
-```
-
-Transactions automatically rollback on error:
-
-```typescript
-try {
-  db.transaction(() => {
-    db.sql`INSERT INTO users (name) VALUES (${"Alice"})`.run();
-    throw new Error("Something went wrong");
-    db.sql`INSERT INTO users (name) VALUES (${"Bob"})`.run(); // Never runs
-  });
-} catch (err) {
-  // Alice was not inserted — transaction rolled back
-}
-```
-
-## Prepared Statements
-
-For repeated queries, prepare once and reuse:
-
-```typescript
-const findUser = db.prepare<User>("SELECT * FROM users WHERE id = ?");
-
-const user1 = findUser.get(1);
-const user2 = findUser.get(2);
-const user3 = findUser.get(3);
-
-// Clean up when done
-findUser.finalize();
-```
-
-Prepared statement methods:
-
-```typescript
-const stmt = db.prepare<User>("SELECT * FROM users WHERE active = ?");
-
-stmt.all(true); // Get all matching rows
-stmt.get(true); // Get first row
-stmt.run(true); // Execute (for INSERT/UPDATE/DELETE)
-stmt.finalize(); // Release resources
-```
-
-## Closing the Database
-
-Always close the database when shutting down:
-
-```typescript
-// In your cleanup code
-db.close();
-```
-
-Or handle it with process events:
-
-```typescript
-process.on("SIGINT", () => {
-  db.close();
-  process.exit(0);
-});
-```
+---
 
 ## WAL Mode
 
-By default, Kyrin enables SQLite's WAL (Write-Ahead Logging) mode for better performance. This allows concurrent reads while writing and improves write throughput.
+SQLite specific — WAL (Write-Ahead Logging) is enabled by default for better performance:
 
-Disable it if needed:
+```typescript
+const db = new Database({
+  type: "sqlite",
+  filename: "./app.db",
+  wal: true, // enabled by default
+});
+```
+
+Disable if needed:
 
 ```typescript
 const db = new Database({
@@ -238,38 +329,51 @@ const db = new Database({
 });
 ```
 
-## Future Support
+---
 
-PostgreSQL and MySQL support are planned:
+## Closing the Database
 
 ```typescript
-// Coming soon
-const pgDb = new Database({
-  type: "postgres",
-  host: "localhost",
-  port: 5432,
-  database: "myapp",
-  username: "user",
-  password: "pass",
-});
+db.close();
+// With async for MySQL/PostgreSQL:
+await db.close();
+```
 
-const mysqlDb = database("mysql://user:pass@localhost:3306/myapp");
+Or handle with process events:
+
+```typescript
+process.on("SIGINT", () => {
+  db.close();
+  process.exit(0);
+});
 ```
 
 ---
 
-# Complete Example
+## Complete Example
 
 ```typescript
 import { Kyrin, Database } from "kyrin";
 
-// Database setup
 const db = new Database({
   type: "sqlite",
   filename: "./app.db",
 });
 
-// Create tables
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  created_at: string;
+}
+
+interface Post {
+  id: number;
+  user_id: number;
+  title: string;
+  content: string | null;
+}
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -289,124 +393,69 @@ db.exec(`
   )
 `);
 
-// Types
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  created_at: string;
-}
-
-interface Post {
-  id: number;
-  user_id: number;
-  title: string;
-  content: string | null;
-}
-
-// App
 const app = new Kyrin();
 
-// GET /users
 app.get("/users", () => {
   return db.sql<User>`SELECT * FROM users`.all();
 });
 
-// GET /users/:id
 app.get("/users/:id", (c) => {
   const id = c.param("id");
   const user = db.sql<User>`SELECT * FROM users WHERE id = ${id}`.first();
-
   if (!user) {
     return c.notFound();
   }
-
   return user;
 });
 
-// POST /users
 app.post("/users", async (c) => {
   const { name, email } = await c.body<{ name: string; email: string }>();
-
-  const result = db.sql`
-    INSERT INTO users (name, email) VALUES (${name}, ${email})
-  `.run();
-
+  const result = db.sql`INSERT INTO users (name, email) VALUES (${name}, ${email})`.run();
   c.set.status = 201;
   return { id: result.lastInsertRowid, name, email };
 });
 
-// PUT /users/:id
 app.put("/users/:id", async (c) => {
   const id = c.param("id");
   const { name, email } = await c.body<{ name: string; email: string }>();
-
-  const result = db.sql`
-    UPDATE users SET name = ${name}, email = ${email} WHERE id = ${id}
-  `.run();
-
+  const result = db.sql`UPDATE users SET name = ${name}, email = ${email} WHERE id = ${id}`.run();
   if (result.changes === 0) {
     return c.notFound();
   }
-
   return { id, name, email };
 });
 
-// DELETE /users/:id
 app.delete("/users/:id", (c) => {
   const id = c.param("id");
-  const result = db.sql`DELETE FROM users WHERE id = ${id}`.run();
-
-  if (result.changes === 0) {
-    return c.notFound();
-  }
-
-  return null; // 204 No Content
+  db.sql`DELETE FROM users WHERE id = ${id}`.run();
+  return null;
 });
 
-// GET /users/:id/posts
 app.get("/users/:id/posts", (c) => {
   const userId = c.param("id");
   return db.sql<Post>`SELECT * FROM posts WHERE user_id = ${userId}`.all();
 });
 
-// POST /users/:id/posts
 app.post("/users/:id/posts", async (c) => {
   const userId = c.param("id");
-  const { title, content } = await c.body<{
-    title: string;
-    content?: string;
-  }>();
-
-  const result = db.sql`
-    INSERT INTO posts (user_id, title, content) VALUES (${userId}, ${title}, ${
-    content ?? null
-  })
-  `.run();
-
+  const { title, content } = await c.body<{ title: string; content?: string }>();
+  const result = db.sql`INSERT INTO posts (user_id, title, content) VALUES (${userId}, ${title}, ${content ?? null})`.run();
   c.set.status = 201;
   return { id: result.lastInsertRowid, user_id: userId, title, content };
 });
 
-// Transaction example
 app.post("/batch-users", async (c) => {
-  const { users } = await c.body<{
-    users: { name: string; email: string }[];
-  }>();
-
+  const { users } = await c.body<{ users: { name: string; email: string }[] }>();
   const ids = db.transaction(() => {
     return users.map(({ name, email }) => {
-      const result =
-        db.sql`INSERT INTO users (name, email) VALUES (${name}, ${email})`.run();
+      const result = db.sql`INSERT INTO users (name, email) VALUES (${name}, ${email})`.run();
       return result.lastInsertRowid;
     });
   });
-
   c.set.status = 201;
   return { created: ids };
 });
 
-// Cleanup on shutdown
 process.on("SIGINT", () => {
   db.close();
   process.exit(0);
