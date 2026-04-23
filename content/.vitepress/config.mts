@@ -16,7 +16,7 @@ function getSidebar() {
   // Define explicit file order within specific groups
   const fileOrder: Record<string, string[]> = {
     "getting-started": ["why-kyrin", "getting-started"],
-    fundamental: ["routes", "handler", "middleware", "database", "schema", "static-files"],
+    fundamental: ["routes", "handler", "middleware", "database", "sql-builder", "schema", "static-files"],
   };
 
   // Filter and sort groups by priority
