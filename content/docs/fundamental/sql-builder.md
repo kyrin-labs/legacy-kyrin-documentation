@@ -1,6 +1,6 @@
 # SQL Builder
 
-Kyrin มาพร้อม SQL Builder ที่ทำงานคล้าย knex.js สำหรับสร้าง SQL queries แบบ chainable และ Auto Migration สำหรับจัดการ schema ของ database
+Kyrin comes with an SQL Builder that works similar to knex.js for building chainable SQL queries, and Auto Migration for managing database schema.
 
 ## Quick Start
 
@@ -11,7 +11,7 @@ const app = new Kyrin({
   database: { type: "sqlite", filename: "./data.db" },
 });
 
-// กำหนด schema - tables จะถูกสร้างอัตโนมัติ
+// Define schema - tables will be created automatically
 app.schema({
   users: {
     id: { type: "integer", primary: true },
@@ -20,7 +20,7 @@ app.schema({
   },
 });
 
-// ใช้ SQL Builder
+// Use SQL Builder
 app.get("/users", async () => {
   const users = await app.db().from("users").all();
   return { users };
@@ -130,7 +130,7 @@ const sql = db.from("users").where("age", ">", 18).toSQL();
 
 ### Schema Definition
 
-ใช้ `.schema()` เพื่อกำหนด schema - tables จะถูกสร้างอัตโนมัติ
+Use `.schema()` to define schema - tables will be created automatically
 
 ```typescript
 app.schema({
@@ -201,7 +201,7 @@ const app = new Kryin({
   database: { type: "sqlite", filename: "./data.db" },
 });
 
-// หรือใช้ connection string
+// Or use connection string
 const app2 = new Kryin({
   database: "sqlite:./data.db",
 });
@@ -209,7 +209,7 @@ const app2 = new Kryin({
 
 ### Supported Databases
 
-- **SQLite**: `sqlite:./data.db` หรือ `sqlite::memory:`
+- **SQLite**: `sqlite:./data.db` or `sqlite::memory:`
 - **PostgreSQL**: `postgres://user:pass@localhost:5432/dbname`
 - **MySQL**: `mysql://user:pass@localhost:3306/dbname`
 

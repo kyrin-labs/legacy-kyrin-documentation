@@ -27,34 +27,32 @@ const showNote = ref(true);
         <div class="hero-icon-glow"></div>
         <div class="hero-icon">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Shadow -->
-            <ellipse cx="16" cy="30" rx="8" ry="2" fill="rgba(0,0,0,0.15)"/>
-            <!-- Body -->
-            <path d="M10 16L16 14L22 16L22 24L16 28L10 24Z" fill="#38bdf8"/>
+            <!-- Body - rounded -->
+            <path d="M8 15L16 12L24 15L24 25L16 30L8 25Z" fill="#38bdf8"/>
             <!-- Body shine -->
-            <path d="M11 17L16 15L20 16L20 20L16 22L12 20Z" fill="rgba(255,255,255,0.25)"/>
-            <!-- Horns with gradient -->
-            <path d="M12 10L12 16" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-            <path d="M20 10L20 16" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 16L16 13L21 15L21 21L16 24L11 21Z" fill="rgba(255,255,255,0.25)"/>
+            <!-- Horns -->
+            <path d="M11 8L11 15" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M21 8L21 15" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
             <!-- Horn shine -->
-            <path d="M11 11L11 14" stroke="white" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
-            <path d="M19 11L19 14" stroke="white" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
-            <!-- Face -->
-            <path d="M12 17L16 16L20 17L20 23L16 26L12 23Z" fill="white"/>
+            <path d="M10 9L10 13" stroke="white" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+            <path d="M22 9L22 13" stroke="white" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+            <!-- Face - larger -->
+            <path d="M10 16L16 14L22 16L22 24L16 27L10 24Z" fill="white"/>
             <!-- Face shine -->
-            <path d="M13 18L16 17L18 18" fill="rgba(255,255,255,0.6)"/>
+            <path d="M12 17L16 15L18 16" fill="rgba(255,255,255,0.6)"/>
             <!-- Eyes -->
-            <circle cx="13" cy="19" r="1.8" fill="#2563eb"/>
-            <circle cx="19" cy="19" r="1.8" fill="#2563eb"/>
+            <circle cx="12" cy="18" r="2" fill="#2563eb"/>
+            <circle cx="20" cy="18" r="2" fill="#2563eb"/>
             <!-- Eye shine -->
-            <circle cx="12.5" cy="18.5" r="0.6" fill="white" opacity="0.7"/>
-            <circle cx="18.5" cy="18.5" r="0.6" fill="white" opacity="0.7"/>
+            <circle cx="11.4" cy="17.4" r="0.7" fill="white" opacity="0.7"/>
+            <circle cx="19.4" cy="17.4" r="0.7" fill="white" opacity="0.7"/>
             <!-- Angry eyebrows -->
-            <path d="M10 16L13 18" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M22 16L19 18" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M9 15L12 17" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M23 15L20 17" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
             <!-- Blush cheeks -->
-            <circle cx="11" cy="21" r="1.2" fill="#fca5a5" opacity="0.4"/>
-            <circle cx="21" cy="21" r="1.2" fill="#fca5a5" opacity="0.4"/>
+            <circle cx="9" cy="21" r="1.4" fill="#fca5a5" opacity="0.4"/>
+            <circle cx="23" cy="21" r="1.4" fill="#fca5a5" opacity="0.4"/>
           </svg>
         </div>
       </div>
@@ -128,7 +126,11 @@ const showNote = ref(true);
       <!-- Features -->
       <div class="hero-features">
         <div class="feature-card">
-          <div class="feature-icon">⚡</div>
+          <div class="feature-icon icon-performance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
           <h3 class="feature-title">High Performance</h3>
           <p class="feature-desc">
             Built on Bun runtime for blazing fast execution and minimal
@@ -136,7 +138,11 @@ const showNote = ref(true);
           </p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
+          <div class="feature-icon icon-safety">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
           <h3 class="feature-title">Type Safety</h3>
           <p class="feature-desc">
             First-class TypeScript support with full type inference and
@@ -144,7 +150,14 @@ const showNote = ref(true);
           </p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🧩</div>
+          <div class="feature-icon icon-modular">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
           <h3 class="feature-title">Modular Design</h3>
           <p class="feature-desc">
             Use only what you need. Flexible architecture that scales with your
@@ -620,6 +633,28 @@ const showNote = ref(true);
 .feature-icon {
   font-size: 2.5rem;
   margin-bottom: 1rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-performance {
+  color: #f59e0b;
+}
+
+.icon-safety {
+  color: #22c55e;
+}
+
+.icon-modular {
+  color: #8b5cf6;
 }
 
 .feature-title {
