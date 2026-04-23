@@ -5,6 +5,9 @@ hero:
   name: Kyrin Framework
   text: A simple, fast web framework for Bun.
   tagline: Fast, Easy, Bun-powered
+  backgroundImage:
+    src: /logo-hero.svg
+    alt: Qilin
   actions:
     - theme: brand
       text: Get Started

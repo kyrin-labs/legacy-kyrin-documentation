@@ -22,6 +22,43 @@ const showNote = ref(true);
 
     <!-- Hero Content -->
     <div class="hero-content">
+      <!-- Qilin Icon -->
+      <div class="hero-icon-wrapper">
+        <div class="hero-icon-glow"></div>
+        <div class="hero-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shadow -->
+            <ellipse cx="16" cy="30" rx="8" ry="2" fill="rgba(0,0,0,0.15)"/>
+            <!-- Body -->
+            <path d="M10 16L16 14L22 16L22 24L16 28L10 24Z" fill="#38bdf8"/>
+            <!-- Body shine -->
+            <path d="M11 17L16 15L20 16L20 20L16 22L12 20Z" fill="rgba(255,255,255,0.25)"/>
+            <!-- Horns with gradient -->
+            <path d="M12 10L12 16" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 10L20 16" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <!-- Horn shine -->
+            <path d="M11 11L11 14" stroke="white" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+            <path d="M19 11L19 14" stroke="white" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+            <!-- Face -->
+            <path d="M12 17L16 16L20 17L20 23L16 26L12 23Z" fill="white"/>
+            <!-- Face shine -->
+            <path d="M13 18L16 17L18 18" fill="rgba(255,255,255,0.6)"/>
+            <!-- Eyes -->
+            <circle cx="13" cy="19" r="1.8" fill="#2563eb"/>
+            <circle cx="19" cy="19" r="1.8" fill="#2563eb"/>
+            <!-- Eye shine -->
+            <circle cx="12.5" cy="18.5" r="0.6" fill="white" opacity="0.7"/>
+            <circle cx="18.5" cy="18.5" r="0.6" fill="white" opacity="0.7"/>
+            <!-- Angry eyebrows -->
+            <path d="M10 16L13 18" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M22 16L19 18" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Blush cheeks -->
+            <circle cx="11" cy="21" r="1.2" fill="#fca5a5" opacity="0.4"/>
+            <circle cx="21" cy="21" r="1.2" fill="#fca5a5" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+
       <!-- Title -->
       <h1 class="hero-title">
         <span class="hero-title-text">Kyrin Framework</span>
@@ -220,6 +257,60 @@ const showNote = ref(true);
   min-height: 100vh;
   padding: 5rem 1.5rem;
   text-align: center;
+}
+
+/* Qilin Icon */
+.hero-icon-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.hero-icon-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.hero-icon {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(56, 189, 248, 0.3));
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hero-icon:hover {
+  filter: drop-shadow(0 15px 30px rgba(56, 189, 248, 0.5));
+  transform: scale(1.05);
+}
+
+.hero-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
 }
 
 /* Title */

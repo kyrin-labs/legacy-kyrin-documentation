@@ -78,6 +78,9 @@ export default defineConfig({
   title: "Kyrin Framework",
   description: "A simple, fast web framework for Bun.",
   cleanUrls: true,
+  head: [
+    ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
+  ],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [
