@@ -16,7 +16,7 @@ function getSidebar() {
   // Define explicit file order within specific groups
   const fileOrder: Record<string, string[]> = {
     "getting-started": ["why-kyrin", "getting-started"],
-    fundamental: ["routes", "handler", "middleware", "database", "schema"],
+    fundamental: ["routes", "handler", "middleware", "database", "schema", "static-files"],
   };
 
   // Filter and sort groups by priority
@@ -105,7 +105,7 @@ export default defineConfig({
 
     footer: {
       message: "Released under the MIT License.",
-      copyright: "Copyright © 2025 Kyrin Team",
+      copyright: "Copyright © 2026 Kyrin Team",
     },
 
     logo: "/logo.svg",

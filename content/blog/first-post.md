@@ -1,12 +1,12 @@
 ---
 title: Hello Kyrin
-date: 2025-12-13
+date: 2026-04-24
 author: A70III
 ---
 
 # Hello Kyrin
 
-_December 13, 2025 · A70III_
+_April 24, 2026 · A70III_
 
 ---
 

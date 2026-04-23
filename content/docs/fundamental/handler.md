@@ -153,6 +153,21 @@ app.post("/upload", async (c) => {
 
 ## Response Helpers
 
+### Auto Response (Simplest)
+
+Kyrin automatically detects what you return and sets the correct content type:
+
+```typescript
+// Return an object → JSON response
+app.get("/json", () => ({ message: "Hello!" }));
+
+// Return a string → Text response
+app.get("/text", () => "Hello World!");
+
+// Return null → 204 No Content
+app.delete("/items/:id", () => null);
+```
+
 ### JSON Response
 
 Return JSON with optional status code:

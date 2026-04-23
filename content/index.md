@@ -8,7 +8,7 @@ hero:
   actions:
     - theme: brand
       text: Get Started
-      link: /docs/writing-essentials/quick-start
+      link: /docs/getting-started/getting-started
     - theme: alt
       text: GitHub
       link: https://github.com/kyrinjs/kyrin
