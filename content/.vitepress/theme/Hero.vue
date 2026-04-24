@@ -120,7 +120,7 @@ const showNote = ref(true);
       <!-- Quick Install / Coming Soon -->
       <div class="hero-install">
         <span class="install-prompt">$</span>
-        <code class="install-code">bun add kyrin</code>
+        <code class="install-code">bunx kyrin spawn my-project</code>
       </div>
 
       <!-- Features -->
