@@ -15,29 +15,7 @@ const app = new Kyrin({
 
 ## Validation Errors
 
-Works with Zod validation:
-
-```typescript
-import { z } from "zod";
-
-const app = new Kyrin({
-  onError: (err, c) => {
-    if (err.name === "ZodError") {
-      return c.json({ 
-        error: "Validation failed", 
-        issues: err.issues 
-      }, 400);
-    }
-    return c.json({ error: err.message }, 500);
-  }
-});
-
-const userSchema = z.object({ name: z.string() });
-app.post("/users", userSchema, (c) => {
-  const body = c.body();
-  return c.json(body);
-});
-```
+Kyrin automatically handles Zod validation errors and returns 400 Bad Request. See [Routes](/docs/fundamental/routes#request-validation) for more details.
 
 ## Default Behavior
 

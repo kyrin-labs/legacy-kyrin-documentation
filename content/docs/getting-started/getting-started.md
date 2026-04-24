@@ -219,6 +219,8 @@ app.post("/users", userSchema, (c) => {
 });
 ```
 
+On validation failure, Kyrin automatically returns 400 Bad Request.
+
 ## Static Files
 
 Serve static assets:
@@ -238,9 +240,6 @@ Handle errors globally:
 ```typescript
 const app = new Kyrin({
   onError: (err, c) => {
-    if (err.name === "ZodError") {
-      return c.json({ error: "Validation failed" }, 400);
-    }
     return c.json({ error: err.message }, 500);
   }
 });

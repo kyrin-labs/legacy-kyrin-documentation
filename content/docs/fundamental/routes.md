@@ -229,6 +229,8 @@ app.post("/users", userSchema, (c) => {
 });
 ```
 
+On validation failure, Kyrin automatically returns a 400 Bad Request response with error details.
+
 The schema provides automatic TypeScript type inference:
 
 ```typescript
