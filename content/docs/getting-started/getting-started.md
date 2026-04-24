@@ -19,11 +19,14 @@ curl -fsSL https://bun.sh/install | bash
 Create a new project using kyrin spawn:
 
 ```bash
-# Interactive mode
+# Interactive mode (with global install)
 kyrin spawn
 
-# Or with options
-kyrin spawn my-app --db=sqlite
+# Or without global install
+bunx kyrin spawn
+
+# With options
+bunx kyrin spawn my-app --db=sqlite
 ```
 
 That's it. No build step, no config files, no headaches.

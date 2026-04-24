@@ -39,7 +39,7 @@ Available database options:
 If you don't have Kyrin installed globally, you can use:
 
 ```bash
-bun kyrin spawn my-project
+bunx kyrin spawn my-project
 ```
 
 Or from within the Kyrin project directory:
