@@ -16,35 +16,38 @@ curl -fsSL https://bun.sh/install | bash
 
 ## Installation
 
-Create a new project and add Kyrin:
+Create a new project using kyrin spawn:
 
 ```bash
-mkdir my-app
-cd my-app
-bun init
-bun add kyrin
+# Interactive mode
+kyrin spawn
+
+# Or with options
+kyrin spawn my-app --db=sqlite
 ```
 
 That's it. No build step, no config files, no headaches.
 
 ## Hello World
 
-Create `index.ts`:
+Your project is already set up with `src/index.ts`. Open it:
 
 ```typescript
 import { Kyrin } from "kyrin";
 
-const app = new Kyrin();
+const app = new Kyrin({ development: true });
 
-app.get("/", () => "Hello, Kyrin!");
+app.get("/", () => ({ message: "Hello Kyrin! 🐉" }));
 
-app.listen(3000);
+app.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
 ```
 
 Run it:
 
 ```bash
-bun run index.ts
+bun run dev
 ```
 
 Open `http://localhost:3000` and you should see your greeting.
@@ -162,10 +165,15 @@ Now that you have Kyrin running, explore these topics:
 Here's a complete mini-app showing the main features:
 
 ```typescript
-import { Kyrin, cors, Database } from "kyrin";
+import { Kyrin, cors, db } from "kyrin";
 
-const app = new Kyrin();
-const db = new Database({ type: "sqlite", filename: "./app.db" });
+const app = new Kyrin({ development: true });
+
+db.connect({
+  client: "sqlite",
+  connection: { filename: "./app.db" },
+  useNullAsDefault: true
+});
 
 // Middleware
 app.use(cors());
@@ -183,18 +191,17 @@ app.onResponse((c) => {
 app.get("/", () => ({ status: "ok" }));
 
 app.get("/users", () => {
-  return db.sql`SELECT * FROM users`.all();
+  return db.query("SELECT * FROM users").all();
 });
 
 app.get("/users/:id", (c) => {
   const id = c.param("id");
-  return db.sql`SELECT * FROM users WHERE id = ${id}`.first();
+  return db.query("SELECT * FROM users WHERE id = ?", [id]).first();
 });
 
 app.post("/users", async (c) => {
   const { name, email } = await c.body<{ name: string; email: string }>();
-  const result =
-    db.sql`INSERT INTO users (name, email) VALUES (${name}, ${email})`.run();
+  const result = db.query("INSERT INTO users (name, email) VALUES (?, ?)", [name, email]).run();
   return { id: result.lastInsertRowid };
 });
 
@@ -207,10 +214,11 @@ Validate request bodies with Zod schemas:
 
 ```typescript
 import { z } from "zod";
+import { schema, string } from "kyrin";
 
-const userSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email()
+const userSchema = schema({
+  name: string().min(2),
+  email: string().email()
 });
 
 app.post("/users", userSchema, (c) => {
@@ -230,7 +238,7 @@ Serve static assets:
 app.static("./public");
 
 // With URL prefix
-app.static("./assets", { prefix: "/assets" });
+app.static("./public", { prefix: "/assets" });
 ```
 
 ## Custom Error Handler
