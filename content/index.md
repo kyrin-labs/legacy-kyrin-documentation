@@ -10,8 +10,11 @@ hero:
     alt: Qilin
   actions:
     - theme: brand
-      text: Get Started
-      link: /docs/getting-started/getting-started
+      text: Create Project
+      link: /docs/fundamental/cli
+    - theme: alt
+      text: View Docs
+      link: /docs/getting-started/why-kyrin
     - theme: alt
       text: GitHub
       link: https://github.com/kyrinjs/kyrin
