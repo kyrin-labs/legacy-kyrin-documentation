@@ -17,8 +17,8 @@ function getSidebar() {
   const fileOrder: Record<string, string[]> = {
     "getting-started": ["why-kyrin", "getting-started"],
     fundamental: ["routes", "handler", "middleware", "database", "sql-builder", "schema", "static-files", "cli"],
-    security: ["authentication"],
-    testing: ["testing-utilities"],
+    security: ["authentication", "session", "rbac", "oauth2"],
+    testing: ["getting-started", "expect", "mocking"],
   };
 
   // Filter and sort groups by priority
