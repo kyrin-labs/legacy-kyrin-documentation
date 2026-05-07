@@ -11,12 +11,14 @@ function getSidebar() {
     .filter((file) => fs.statSync(path.join(docsPath, file)).isDirectory());
 
   // Define sidebar order priority (only show these folders)
-  const orderPriority = ["getting-started", "fundamental"];
+  const orderPriority = ["getting-started", "fundamental", "security", "testing"];
 
   // Define explicit file order within specific groups
   const fileOrder: Record<string, string[]> = {
     "getting-started": ["why-kyrin", "getting-started"],
     fundamental: ["routes", "handler", "middleware", "database", "sql-builder", "schema", "static-files", "cli"],
+    security: ["authentication"],
+    testing: ["testing-utilities"],
   };
 
   // Filter and sort groups by priority
