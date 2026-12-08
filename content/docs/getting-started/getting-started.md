@@ -174,15 +174,10 @@ Now that you have Kyrin running, explore these topics:
 Here's a complete mini-app showing the main features:
 
 ```typescript
-import { Kyrin, cors, db } from "kyrin";
+import { Kyrin, cors, database } from "kyrin";
 
 const app = new Kyrin({ development: true });
-
-db.connect({
-  client: "sqlite",
-  connection: { filename: "./app.db" },
-  useNullAsDefault: true
-});
+const db = database("sqlite:./app.db");
 
 // Middleware
 app.use(cors());
@@ -199,23 +194,44 @@ app.onResponse((c) => {
 // Routes
 app.get("/", () => ({ status: "ok" }));
 
-app.get("/users", () => {
-  return db.query("SELECT * FROM users").all();
+app.get("/users", async () => {
+  const users = await db.query("SELECT * FROM users");
+  return { users };
 });
 
-app.get("/users/:id", (c) => {
-  const id = c.param("id");
-  return db.query("SELECT * FROM users WHERE id = ?", [id]).first();
+app.get("/users/:id", async (c) => {
+  const user = await db.queryOne("SELECT * FROM users WHERE id = ?", [
+    c.param("id"),
+  ]);
+  if (!user) return c.json({ error: "Not found" }, 404);
+  return user;
 });
 
 app.post("/users", async (c) => {
   const { name, email } = await c.body<{ name: string; email: string }>();
-  const result = db.query("INSERT INTO users (name, email) VALUES (?, ?)", [name, email]).run();
+  const result = await db.run(
+    "INSERT INTO users (name, email) VALUES (?, ?)",
+    [name, email],
+  );
   return { id: result.lastInsertRowid };
 });
 
-app.listen(3000);
+app.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
 ```
+
+> `database()` takes a connection string. If you prefer to attach the database to
+the app instead (so you can use `app.db()`), pass a config object:
+>
+> ```typescript
+> const app = new Kyrin({
+>   database: { type: "sqlite", filename: "./app.db" },
+> });
+> ```
+>
+> The constructor does **not** accept a connection string — a raw string such as
+> `database: "sqlite:./app.db"` throws. Use `database()` for that form.
 
 ## Request Validation
 

@@ -2,10 +2,14 @@
 
 Kyrin comes with a built-in CLI to help you create new projects quickly.
 
+> **Version note:** the CLI ships inside the package. Install the final `0.0.x`
+> release — the scaffold in `0.0.1-experimental.15` and older is broken (it
+> imports a `db` export that no longer exists).
+
 ## Installation
 
 ```bash
-npm install -g kyrin
+npm install -g kyrin@0.0.1-experimental.16
 ```
 
 ## Create a New Project
@@ -60,6 +64,11 @@ my-project/
 ├── package.json
 └── tsconfig.json
 ```
+
+`package.json` pins the exact release (`kyrin: 0.0.1-experimental.16`) instead of
+floating on the `latest` dist-tag, and `src/index.ts` contains a small app that
+connects with `database()` plus a `GET /db` route you can hit to confirm the
+connection works:
 
 ## Running Your Project
 

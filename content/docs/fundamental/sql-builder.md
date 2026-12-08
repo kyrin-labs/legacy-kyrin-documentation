@@ -197,17 +197,23 @@ app.schema({
 ## Database Configuration
 
 ```typescript
-const app = new Kryin({
+import { Kyrin, database } from "kyrin";
+
+// Attach the database to the app (use it with app.db())
+const app = new Kyrin({
   database: { type: "sqlite", filename: "./data.db" },
 });
 
-// Or use connection string
-const app2 = new Kryin({
-  database: "sqlite:./data.db",
-});
+// Or create a standalone connection from a connection string
+const db = database("sqlite:./data.db");
 ```
 
+> The constructor accepts a **config object** only. Passing a raw connection
+> string (`database: "sqlite:./data.db"`) throws — use `database()` for that.
+
 ### Supported Databases
+
+Connection strings (for `database()`):
 
 - **SQLite**: `sqlite:./data.db` or `sqlite::memory:`
 - **PostgreSQL**: `postgres://user:pass@localhost:5432/dbname`

@@ -36,5 +36,7 @@ This is the first post on the Kyrin blog. We're just getting started.
 
 ---
 
-> Currently, this project is a solo effort and still in early development.  
+> **Update (December 2026):** Kyrin `0.0.x` is end-of-life — development has
+> stopped. The final release is `0.0.1-experimental.16`. The posts below are kept
+> as a historical record of that line.  
 > -A70III
