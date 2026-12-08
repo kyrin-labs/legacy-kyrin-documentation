@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { ref } from "vue";
-
-const showNote = ref(true);
 </script>
 
 <template>
@@ -65,32 +62,48 @@ const showNote = ref(true);
       <!-- Subtitle -->
       <p class="hero-subtitle">A simple, fast web framework for Bun</p>
 
-      <!-- Project status note -->
-      <div
-        v-if="showNote"
-        class="hero-note"
-        role="note"
-        aria-label="Project status"
-      >
-        <div class="hero-note-inner">
-          <span class="note-icon" aria-hidden>⚠️</span>
-          <p class="note-text">
-            <strong>Kyrin 0.0.x is end-of-life.</strong> Development has stopped;
-            only "cannot install / cannot run" fixes land.
-            <br />Use the final release:
-            <code>bun add kyrin@0.0.1-experimental.16</code> (or
-            <code>kyrin@legacy</code>) — <code>0.0.1-experimental.15</code> and
-            older ship a broken scaffold.
-          </p>
-          <button
-            class="note-dismiss"
-            @click="showNote = false"
-            aria-label="Dismiss notice"
-          >
-            ✕
-          </button>
+      <!-- Project status: end-of-life -->
+      <section class="hero-eol" role="note" aria-label="Project status">
+        <div class="hero-eol-head">
+          <span class="hero-eol-badge">End of life</span>
+          <h2 class="hero-eol-title">Kyrin 0.0.x is no longer developed</h2>
         </div>
-      </div>
+        <p class="hero-eol-lead">
+          Only fixes for &ldquo;cannot install / cannot run&rdquo; land on this
+          line. There is no migration target and no replacement release.
+        </p>
+        <ul class="hero-eol-list">
+          <li>
+            <span class="hero-eol-key">Install</span>
+            <span class="hero-eol-val">
+              <code>bun add kyrin@0.0.1-experimental.16</code>
+              <span class="hero-eol-or">or</span>
+              <code>kyrin@legacy</code>
+            </span>
+          </li>
+          <li>
+            <span class="hero-eol-key">Avoid</span>
+            <span class="hero-eol-val">
+              <code>0.0.1-experimental.15</code> and older — the scaffold they
+              generate is broken
+            </span>
+          </li>
+          <li>
+            <span class="hero-eol-key">Source</span>
+            <span class="hero-eol-val">
+              branch
+              <a
+                href="https://github.com/kyrin-labs/legacy-kyrin/tree/legacy/v0"
+                target="_blank"
+                rel="noreferrer"
+                >legacy/v0</a
+              >
+              and the
+              <code>v0.0.1-experimental.*</code> tags
+            </span>
+          </li>
+        </ul>
+      </section>
 
       <!-- Actions -->
       <div class="hero-actions">
@@ -457,141 +470,155 @@ const showNote = ref(true);
 }
 
 /* Project status note - matches feature cards and install box styling */
-.hero-note {
-  margin-top: 0.75rem;
-  margin-bottom: 2rem;
-  padding: 0;
-  border-radius: 1rem;
-  max-width: 56rem;
+/* =========================================================
+   End-of-life card (replaces the old dismissible note)
+   ========================================================= */
+.hero-eol {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  animation: slideDown 0.4s ease-out;
+  max-width: 46rem;
+  margin: 0.5rem auto 2.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-left: 4px solid #f59e0b;
+  background: #fffbeb;
+  box-shadow: 0 6px 24px rgba(120, 53, 15, 0.07);
+  text-align: left;
 }
 
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.dark .hero-eol {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.35);
+  border-left-color: #fbbf24;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
 }
 
-.hero-note-inner {
+.hero-eol-head {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
-  padding: 0.875rem 1.25rem;
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid #e2e8f0;
-  backdrop-filter: blur(8px);
-  transition: all 0.3s ease;
-  width: 100%;
   flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
 }
 
-.hero-note-inner:hover {
-  border-color: rgba(59, 130, 246, 0.2);
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.08);
-}
-
-.dark .hero-note-inner {
-  background: rgba(30, 41, 59, 0.5);
-  border-color: #334155;
-}
-
-.dark .hero-note-inner:hover {
-  border-color: rgba(56, 189, 248, 0.15);
-  background: rgba(30, 41, 59, 0.7);
-  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.06);
-}
-
-.note-icon {
-  font-size: 1.25rem;
-  display: flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
+.hero-eol-badge {
   flex-shrink: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1f1300;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.note-text {
+.hero-eol-title {
   margin: 0;
-  font-weight: 500;
-  color: #0f172a;
-  font-size: 0.94rem;
-  line-height: 1.4;
-  flex: 1;
-  min-width: 200px;
+  padding: 0;
+  border: none;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #7c2d12;
 }
 
-.dark .note-text {
-  color: #e2e8f0;
+.dark .hero-eol-title {
+  color: #fcd34d;
 }
 
-.note-author {
-  display: inline-block;
-  font-weight: 600;
-  opacity: 0.85;
-  margin-left: 0.35rem;
-  font-size: 0.87rem;
-  color: #475569;
+.hero-eol-lead {
+  margin: 0 0 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #57534e;
 }
 
-.dark .note-author {
+.dark .hero-eol-lead {
   color: #cbd5e1;
 }
 
-.note-dismiss {
-  margin-left: auto;
-  background: transparent;
-  border: none;
-  color: #64748b;
-  font-size: 1.15rem;
-  cursor: pointer;
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
+.hero-eol-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.dark .note-dismiss {
-  color: #94a3b8;
+.hero-eol-list li {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
-.note-dismiss:hover {
-  background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
-  transform: scale(1.1);
+.hero-eol-key {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a16207;
 }
 
-.dark .note-dismiss:hover {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
+.dark .hero-eol-key {
+  color: #fbbf24;
 }
 
-@media (max-width: 768px) {
-  .hero-note-inner {
-    padding: 0.75rem 1rem;
-    gap: 0.7rem;
+.hero-eol-val {
+  color: #44403c;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.dark .hero-eol-val {
+  color: #e2e8f0;
+}
+
+.hero-eol code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  background: rgba(120, 53, 15, 0.1);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.dark .hero-eol code {
+  background: rgba(253, 230, 138, 0.14);
+}
+
+.hero-eol-or {
+  margin: 0 0.25rem;
+  opacity: 0.6;
+}
+
+.hero-eol-val a {
+  color: #b45309;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .hero-eol-val a {
+  color: #fbbf24;
+}
+
+@media (max-width: 640px) {
+  .hero-eol {
+    padding: 1rem 1.125rem;
+    margin-bottom: 1.75rem;
   }
-  .note-text {
-    font-size: 0.9rem;
-    min-width: 160px;
+
+  .hero-eol-list li {
+    grid-template-columns: 1fr;
+    gap: 0.125rem;
   }
-  .note-dismiss {
-    padding: 0.3rem 0.5rem;
-    font-size: 1rem;
+
+  .hero-eol code {
+    white-space: normal;
   }
 }
 

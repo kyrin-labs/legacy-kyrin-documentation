@@ -21,6 +21,18 @@ function getSidebar() {
     testing: ["getting-started", "expect", "mocking"],
   };
 
+  // Explicit labels for names that auto-title-casing gets wrong (CLI, RBAC, ...)
+  const labelOverrides: Record<string, string> = {
+    cli: "CLI",
+    rbac: "RBAC",
+    oauth2: "OAuth 2.0",
+    "sql-builder": "SQL Builder",
+    sql: "SQL",
+    jwt: "JWT",
+    api: "API",
+    "why-kyrin": "Why Kyrin?",
+  };
+
   // Filter and sort groups by priority
   const filteredGroups = groups.filter((g) => orderPriority.includes(g));
   filteredGroups.sort(
@@ -47,11 +59,13 @@ function getSidebar() {
     }
 
     const items = orderedNames.map((name) => {
-      // Convert dashes to spaces and capitalize for display
-      const text = name
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
+      // Convert dashes to spaces and capitalize, unless we have an override
+      const text =
+        labelOverrides[name] ??
+        name
+          .split("-")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
       return {
         text: text,
         link: `/docs/${group}/${name}`,

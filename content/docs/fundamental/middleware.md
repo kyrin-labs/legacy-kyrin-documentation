@@ -88,7 +88,6 @@ app.use(async (c, next) => {
 });
 ```
 
----
 
 # Hooks
 
@@ -151,7 +150,6 @@ app.use(async (c, next) => {
 });
 ```
 
----
 
 # Guard
 
@@ -189,7 +187,6 @@ app.get("/", () => "Public");
 app.post("/login", () => ({ token: "..." }));
 ```
 
----
 
 # Plugins
 
@@ -267,7 +264,6 @@ const rateLimit = (options: RateLimitOptions) => {
 app.use(rateLimit({ max: 100, windowMs: 60000 }));
 ```
 
----
 
 # CORS Plugin
 
@@ -354,7 +350,6 @@ CORS preflight (OPTIONS) requests are handled automatically. The response includ
 - `Access-Control-Allow-Headers`
 - `Access-Control-Max-Age`
 - `Access-Control-Allow-Credentials` (if enabled)
----
 
 # Logger Plugin
 

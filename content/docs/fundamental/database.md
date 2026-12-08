@@ -41,7 +41,6 @@ const mysql = database("mysql://user:pass@localhost:3306/myapp");
 const postgres = database("postgres://user:pass@localhost:5432/myapp");
 ```
 
----
 
 ## SQLite
 
@@ -79,7 +78,6 @@ const user = db.sql`SELECT * FROM users WHERE id = ${id}`.first();
 db.sql`INSERT INTO users (name) VALUES (${name})`.run();
 ```
 
----
 
 ## MySQL
 
@@ -123,7 +121,6 @@ const user = await db.sql`SELECT * FROM users WHERE id = ${id}`.first();
 await db.sql`INSERT INTO users (name) VALUES (${name})`.run();
 ```
 
----
 
 ## PostgreSQL
 
@@ -167,7 +164,6 @@ const user = await db.sql`SELECT * FROM users WHERE id = ${id}`.first();
 await db.sql`INSERT INTO users (name) VALUES (${name})`.run();
 ```
 
----
 
 ## Query API
 
@@ -220,7 +216,6 @@ const result = db.run("INSERT INTO users (name) VALUES (?)", ["Alice"]);
 db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY)");
 ```
 
----
 
 ## Type Safety
 
@@ -240,7 +235,6 @@ const user = db.sql<User>`SELECT * FROM users WHERE id = ${id}`.first();
 // user: User | null
 ```
 
----
 
 ## Transactions
 
@@ -273,7 +267,6 @@ try {
 }
 ```
 
----
 
 ## Prepared Statements
 
@@ -288,7 +281,6 @@ const user2 = await findUser.get(2);
 await findUser.finalize();
 ```
 
----
 
 ## Schema Creation
 
@@ -305,7 +297,6 @@ db.exec(`
 `);
 ```
 
----
 
 ## WAL Mode
 
@@ -329,7 +320,6 @@ const db = new Database({
 });
 ```
 
----
 
 ## Closing the Database
 
@@ -348,7 +338,6 @@ process.on("SIGINT", () => {
 });
 ```
 
----
 
 ## Complete Example
 

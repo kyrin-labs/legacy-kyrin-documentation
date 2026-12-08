@@ -29,7 +29,6 @@ app.get("/users", async () => {
 app.listen(3000);
 ```
 
----
 
 ## SQL Builder
 
@@ -124,7 +123,6 @@ const exists = await db.from("users").where("id", 1).exists();
 const sql = db.from("users").where("age", ">", 18).toSQL();
 ```
 
----
 
 ## Auto Migration
 
@@ -192,7 +190,6 @@ app.schema({
 });
 ```
 
----
 
 ## Database Configuration
 
@@ -219,7 +216,6 @@ Connection strings (for `database()`):
 - **PostgreSQL**: `postgres://user:pass@localhost:5432/dbname`
 - **MySQL**: `mysql://user:pass@localhost:3306/dbname`
 
----
 
 ## API Reference
 

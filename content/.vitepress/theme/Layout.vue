@@ -10,15 +10,20 @@ const { frontmatter } = useData();
 <template>
   <Layout>
     <template #layout-top>
-      <div class="legacy-banner" role="note">
-        <span class="legacy-banner-icon" aria-hidden>⚠️</span>
+      <div class="legacy-banner" role="note" aria-label="Project status">
+        <span class="legacy-banner-icon" aria-hidden>⚠</span>
         <span class="legacy-banner-text">
           <strong>Kyrin 0.0.x is end-of-life.</strong>
-          Development has stopped. Use the final release
-          <code>kyrin@0.0.1-experimental.16</code> (or
-          <code>kyrin@legacy</code>) — <code>0.0.1-experimental.15</code> and
-          older ship a broken scaffold.
+          <span class="legacy-banner-detail">
+            Final release
+            <code>kyrin@0.0.1-experimental.16</code> (or <code>kyrin@legacy</code>)
+            — <code>0.0.1-experimental.15</code> and older ship a broken
+            scaffold.
+          </span>
         </span>
+        <a class="legacy-banner-link" href="/docs/getting-started/getting-started">
+          Details&nbsp;→
+        </a>
       </div>
     </template>
     <template #home-hero-before>
@@ -27,41 +32,95 @@ const { frontmatter } = useData();
   </Layout>
 </template>
 
-<style scoped>
+<style>
+/* =========================================================
+   Legacy / end-of-life banner
+   VitePress reserves --vp-layout-top-height for exactly this:
+   the fixed navbar, sidebar, aside and content all offset
+   themselves by it. Without it the banner sits *behind* the
+   fixed navbar (that was the bug).
+   ========================================================= */
+:root {
+  --vp-layout-top-height: 42px;
+}
+
 .legacy-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: calc(var(--vp-z-index-nav) + 1);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.8125rem;
+  height: var(--vp-layout-top-height);
+  padding: 0 1rem;
+  box-sizing: border-box;
+  font-size: 13px;
   line-height: 1.4;
-  text-align: center;
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-brand-soft);
-  border-bottom: 1px solid var(--vp-c-divider);
+  color: #7c2d12;
+  background: #fde68a;
+  border-bottom: 1px solid #f59e0b;
+}
+
+.dark .legacy-banner {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border-bottom-color: rgba(245, 158, 11, 0.45);
 }
 
 .legacy-banner-icon {
   flex-shrink: 0;
+  font-size: 15px;
+  line-height: 1;
 }
 
-.legacy-banner-text code {
-  font-size: 0.78125rem;
-  padding: 0.1rem 0.3rem;
+.legacy-banner-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legacy-banner-text strong {
+  font-weight: 700;
+}
+
+.legacy-banner-detail {
+  opacity: 0.85;
+}
+
+.legacy-banner code {
+  padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: var(--vp-c-bg-soft);
+  font-size: 0.95em;
+  background: rgba(124, 45, 18, 0.12);
 }
 
-@media (max-width: 640px) {
-  .legacy-banner {
-    font-size: 0.75rem;
-    padding: 0.5rem 0.75rem;
+.dark .legacy-banner code {
+  background: rgba(253, 230, 138, 0.16);
+}
+
+.legacy-banner-link {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legacy-banner-link:hover {
+  opacity: 0.75;
+}
+
+/* On narrow screens drop the detail line, keep the headline + link */
+@media (max-width: 767px) {
+  .legacy-banner-detail {
+    display: none;
   }
 }
-</style>
 
-<style>
 /* Hide default VitePress home hero when using custom layout */
 .VPHome .VPHero,
 .VPHome .VPFeatures {
