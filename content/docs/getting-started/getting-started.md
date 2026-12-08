@@ -6,6 +6,7 @@
 - Use the final release: `npm i kyrin@0.0.1-experimental.16` (or `kyrin@legacy`)
 - `0.0.1-experimental.15` and older ship a broken scaffold — **do not use**
 - Full source: branch [`legacy/v0`](https://github.com/kyrin-labs/legacy-kyrin/tree/legacy/v0) and the `v0.0.1-experimental.*` tags
+- **Not on npm yet** — publication is pending an internal issue. This page will be updated once it is live.
 :::
 
 Welcome to Kyrin — a minimal, fast web framework for [Bun](https://bun.sh).

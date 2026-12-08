@@ -74,6 +74,13 @@
         </p>
         <ul class="hero-eol-list">
           <li>
+            <span class="hero-eol-key">Status</span>
+            <span class="hero-eol-val">
+              <code>0.0.1-experimental.16</code> is not on npm yet (internal
+              issue) — this page will be updated once it is published
+            </span>
+          </li>
+          <li>
             <span class="hero-eol-key">Install</span>
             <span class="hero-eol-val">
               <code>bun add kyrin@0.0.1-experimental.16</code>
