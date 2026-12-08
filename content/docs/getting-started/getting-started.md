@@ -1,5 +1,11 @@
 # Getting Started
 
+> **Kyrin 0.0.x is end-of-life.** This line is no longer developed and only receives fixes for "cannot install / cannot run".
+>
+> - Use the final release: `npm i kyrin@0.0.1-experimental.16` (or `kyrin@legacy`)
+> - `0.0.1-experimental.15` and older ship a broken scaffold — **do not use**
+> - Full source: branch [`legacy/v0`](https://github.com/kyrin-labs/legacy-kyrin/tree/legacy/v0) and the `v0.0.1-experimental.*` tags
+
 Welcome to Kyrin — a minimal, fast web framework for [Bun](https://bun.sh).
 
 This guide will walk you through installation, creating your first app, and the core concepts you need to know.

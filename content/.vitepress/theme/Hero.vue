@@ -73,11 +73,14 @@ const showNote = ref(true);
         aria-label="Project status"
       >
         <div class="hero-note-inner">
-          <span class="note-icon" aria-hidden>ℹ️</span>
+          <span class="note-icon" aria-hidden>⚠️</span>
           <p class="note-text">
-            Currently, this project is a solo effort and still in early
-            development.
-            <br /><span class="note-author">-A70III</span>
+            <strong>Kyrin 0.0.x is end-of-life.</strong> Development has stopped;
+            only "cannot install / cannot run" fixes land.
+            <br />Use the final release:
+            <code>bun add kyrin@0.0.1-experimental.16</code> (or
+            <code>kyrin@legacy</code>) — <code>0.0.1-experimental.15</code> and
+            older ship a broken scaffold.
           </p>
           <button
             class="note-dismiss"
