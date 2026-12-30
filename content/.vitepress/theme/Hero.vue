@@ -76,8 +76,8 @@
           <li>
             <span class="hero-eol-key">Status</span>
             <span class="hero-eol-val">
-              <code>0.0.1-experimental.16</code> is not on npm yet (internal
-              issue) — this page will be updated once it is published
+              <code>0.0.1-experimental.16</code> is published on npm — dist-tags
+              <code>latest</code> and <code>legacy</code> both point to it
             </span>
           </li>
           <li>
